@@ -15,20 +15,96 @@ html {
   font-family: var(--font-sans);
 }
 
-/* Custom cursor styles for motion-plus */
-@media (pointer: fine) {
-  body {
-    cursor: none;
+/*
+ * 수상작 캐러셀
+ * 평소: 그림 + 이름 + 짧은 소개
+ * 포인터를 올리면: 카드가 커지고, 썸네일 그라데이션이 카드 아래까지 이어지며
+ *   연도는 그대로 두고, 아래에 개발자와 가치문장이 흰 글씨로 떠요 (App Store '오늘의 앱' 카드처럼)
+ * 벗어나면: 스르륵 원래대로
+ */
+/* 휴대폰은 한 장 + 다음 카드 살짝, 태블릿 이상은 콘텐츠 폭에 3장이 꽉 차게 */
+.winner-carousel {
+  --winner-gap: 16px;
+  --winner-card-w: 72vw;
+}
+@media (min-width: 768px) {
+  .winner-carousel {
+    --winner-gap: 24px;
+    --winner-card-w: calc(
+      (min(100vw, 1120px) - 48px - 2 * var(--winner-gap)) /
+      3
+    );
+  }
+}
+.winner-art {
+  border-radius: 14px;
+}
+.winner-bg,
+.winner-band {
+  opacity: 0;
+}
+/* 흰 글씨가 읽히도록 아래로 갈수록 살짝 어둡게. 카드 전체에 한 장으로 깔아 이음새가 없어요 */
+.winner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0) 30%,
+    rgb(0 0 0 / 0.42) 100%
+  );
+}
+
+@media (hover: hover) {
+  .winner-card {
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .winner-art {
+    transition: border-radius 0.45s ease;
+  }
+  .winner-bg,
+  .winner-art-bg,
+  .winner-rest {
+    transition: opacity 0.4s ease;
+  }
+  .winner-band {
+    transform: translateY(16px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  a,
-  button,
-  [role="button"] {
-    cursor: none;
+  .winner-card:hover,
+  .winner-card:focus-visible {
+    z-index: 1;
+    transform: scale(1.05);
+    transition-delay: 0.05s;
+  }
+  .winner-card:hover .winner-art,
+  .winner-card:focus-visible .winner-art {
+    border-radius: 0;
+  }
+  .winner-card:hover .winner-bg,
+  .winner-card:focus-visible .winner-bg {
+    opacity: 1;
+  }
+  .winner-card:hover .winner-band,
+  .winner-card:focus-visible .winner-band {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+  .winner-card:hover .winner-art-bg,
+  .winner-card:focus-visible .winner-art-bg,
+  .winner-card:hover .winner-rest,
+  .winner-card:focus-visible .winner-rest {
+    opacity: 0;
   }
 }
 
-.cursor {
-  pointer-events: none;
-  z-index: 9999;
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .winner-card:hover,
+  .winner-card:focus-visible {
+    transform: none;
+  }
 }

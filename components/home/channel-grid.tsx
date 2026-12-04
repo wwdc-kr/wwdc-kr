@@ -1,11 +1,11 @@
 'use client'
 
 import { Squircle } from '@squircle-js/react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { FaGithub, FaInstagram } from 'react-icons/fa'
 import { Globe } from '@/components/home/globe'
-import { KoreanFlag } from '@/lib/flag'
 
 const CORNER_RADIUS = 32
 const CORNER_SMOOTHING = 0.6
@@ -45,19 +45,31 @@ function CommunityHero() {
           active={expanded}
           className="community-globe pointer-events-none absolute top-1/2 right-[-72px] size-[460px] -translate-y-1/2"
         />
-        <KoreanFlag className="relative" height={48} width={48} />
-        {/* 펼쳤을 때만: 태극기 아래 커뮤니티 소개 */}
-        <p
-          aria-hidden={!expanded}
-          className="community-expanded absolute top-[88px] left-6 max-w-[240px] break-keep text-[13px] text-white/75 leading-relaxed"
-        >
-          Community for Swift Students는 학생 Apple 개발자들이 함께 배우고 영감을 주기 위해 Swift Student Challenge
-          수상자들이 운영하는 커뮤니티 입니다.
-        </p>
+        <Image
+          alt="Community for Swift Students 로고"
+          className="relative size-12"
+          height={48}
+          src="/logo-swift-white.svg"
+          width={48}
+        />
+        {/* 펼쳤을 때만: 로고 아래 커뮤니티 소개와 소개 페이지 버튼 */}
+        <div aria-hidden={!expanded} className="community-expanded absolute top-[88px] left-6 max-w-[240px]">
+          <p className="break-keep text-[13px] text-white/75 leading-relaxed">
+            Community for Swift Students는 학생 Apple 개발자들이 함께 배우고 영감을 주기 위해 Swift Student Challenge
+            수상자들이 운영하는 커뮤니티 입니다.
+          </p>
+          <Link
+            className="mt-3 inline-flex items-center rounded-full bg-white px-4 py-2 font-semibold text-black text-sm transition-colors hover:bg-white/85"
+            href="/docs"
+            tabIndex={expanded ? 0 : -1}
+          >
+            자세히 보기
+          </Link>
+        </div>
         <div className="relative grid text-left [&>*]:col-start-1 [&>*]:row-start-1 [&>*]:self-end">
           <div aria-hidden={expanded} className="community-collapsed">
-            <span className="font-bold text-white text-xl">Swift Student Challenge 커뮤니티</span>
-            <p className="mt-1 text-sm text-white/90">For all students, by SSC winners</p>
+            <span className="font-bold text-white text-xl">Community for Swift Students</span>
+            <p className="mt-1 text-sm text-white/90">For all students, by Swift Student Challenge winners</p>
           </div>
           {/* 펼쳤을 때: 이벤트 페이지로 가는 안내 */}
           <div aria-hidden={!expanded} className="community-expanded">

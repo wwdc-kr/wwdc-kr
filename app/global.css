@@ -16,6 +16,39 @@ html {
 }
 
 /*
+ * 커뮤니티 배너
+ * 포인터를 올리면 3배 높이로 펼쳐지며 밤하늘로 바뀌고 3D 지구가 떠요. 벗어나면 스르륵 원래대로
+ */
+.community-night,
+.community-globe {
+  opacity: 0;
+}
+.community-hero {
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s ease;
+}
+.community-night,
+.community-globe {
+  transition: opacity 0.5s ease;
+}
+.community-hero[data-expanded="true"] {
+  height: 528px;
+}
+.community-hero[data-expanded="true"] .community-night {
+  opacity: 1;
+}
+.community-hero[data-expanded="true"] .community-globe {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .community-hero {
+    transition: none;
+  }
+}
+
+/*
  * 수상작 캐러셀
  * 평소: 그림 + 이름 + 짧은 소개
  * 포인터를 올리면: 카드가 커지고, 썸네일 그라데이션이 카드 아래까지 이어지며

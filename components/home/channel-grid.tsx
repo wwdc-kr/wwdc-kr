@@ -11,8 +11,8 @@ const CORNER_RADIUS = 32
 const CORNER_SMOOTHING = 0.6
 
 /**
- * 커뮤니티 배너. 포인터를 올리면 아래 타일 위로 3배 높이까지 펼쳐지며 밤하늘 위에 3D 지구가 떠요
- * 자리는 원래 높이(h-44)만 차지해서 아래 타일이 밀리지 않아요
+ * 커뮤니티 배너. 포인터를 올리면 3배 높이까지 펼쳐지며 밤하늘 위에 3D 지구가 떠요
+ * 펼쳐지는 만큼 아래 타일과 수상작 섹션이 밀려 내려가요
  */
 function CommunityHero() {
   const frameRef = useRef<HTMLDivElement>(null)
@@ -35,9 +35,9 @@ function CommunityHero() {
   }, [])
 
   return (
-    <div className="relative col-span-2 h-44 md:col-span-3" ref={frameRef}>
+    <div className="relative col-span-2 md:col-span-3" ref={frameRef}>
       <div
-        className="community-hero absolute inset-x-0 top-0 z-20 flex h-44 flex-col justify-between overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FF3B30] via-[#FF9500] to-[#FFCC00] p-6 shadow-xl"
+        className="community-hero relative flex h-44 flex-col justify-between overflow-hidden rounded-[32px] bg-gradient-to-br from-[#FF3B30] via-[#FF9500] to-[#FFCC00] p-6 shadow-xl"
         data-expanded={expanded}
       >
         <span aria-hidden="true" className="community-night absolute inset-0 bg-[#0B0B0F]" />
@@ -55,10 +55,17 @@ function CommunityHero() {
   )
 }
 
-/** 기존 메인 화면의 채널 타일 묶음 */
+/**
+ * 기존 메인 화면의 채널 타일 묶음
+ * 세로 가운데 정렬 대신 위아래 여백으로 같은 자리를 잡아요. 가운데 정렬이면 배너가 커질 때 위로도 밀려 올라가 포인터가 벗어나요
+ * 여백 = (화면 70% 높이 - 위아래 기본 여백 - 타일 묶음 높이) / 2. 타일 묶음 높이는 휴대폰 560px, md 이상 368px
+ */
 export function ChannelGrid() {
   return (
-    <section aria-label="소통 채널" className="flex min-h-[70vh] flex-col items-center justify-center px-4 pt-16 pb-10">
+    <section
+      aria-label="소통 채널"
+      className="flex flex-col items-center px-4 pt-[max(4rem,calc(35vh-268px))] pb-[max(2.5rem,calc(35vh-292px))] md:pt-[max(4rem,calc(35vh-172px))] md:pb-[max(2.5rem,calc(35vh-196px))]"
+    >
       <div className="mx-auto w-full max-w-2xl">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           <CommunityHero />

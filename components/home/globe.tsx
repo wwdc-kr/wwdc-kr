@@ -16,7 +16,7 @@ const START_LONGITUDE = 120
 /** 북반구가 조금 더 보이게 기울여요 */
 const TILT = 18 * DEG
 /** 1초에 도는 각도 */
-const SPIN_PER_SECOND = 4 * DEG
+const SPIN_PER_SECOND = 2 * DEG
 const GRATICULE_STEP = 30
 
 const COLOR_SPHERE = 'rgb(255 255 255 / 0.35)'

@@ -38,6 +38,24 @@ html {
 .community-hero[data-expanded="true"] .community-night {
   opacity: 1;
 }
+/* 펼치면 아래 글귀가 바뀌고 태극기 밑에 소개 문구가 나타나요 */
+.community-expanded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.community-collapsed {
+  transition: opacity 0.25s ease;
+}
+.community-hero[data-expanded="true"] .community-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+.community-hero[data-expanded="true"] .community-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
 .community-hero[data-expanded="true"] .community-globe {
   opacity: 1;
   transition-delay: 0.15s;

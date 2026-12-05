@@ -6,13 +6,16 @@ const MAX_DIMENSION = 200
 const BAND_COUNT = 3
 
 /**
- * 썸네일을 위아래 BAND_COUNT 칸으로 나눠 칸마다 평균 색을 뽑아요 (ImageGradient.swift 의 areaAverage 와 같은 방식)
- * 계산이 가볍도록 긴 변을 MAX_DIMENSION 으로 줄인 뒤 픽셀을 읽어요
+ * 썸네일 가운데 정사각형을 위아래 BAND_COUNT 칸으로 나눠 칸마다 평균 색을 뽑아요 (ImageGradient.swift 의 areaAverage 와 같은 방식)
+ * 계산이 가볍도록 MAX_DIMENSION 크기로 줄인 뒤 픽셀을 읽어요
  */
 function extractBandColors(image: HTMLImageElement): string[] {
-  const scale = MAX_DIMENSION / Math.max(image.naturalWidth, image.naturalHeight)
-  const width = Math.max(1, Math.round(image.naturalWidth * scale))
-  const height = Math.max(BAND_COUNT, Math.round(image.naturalHeight * scale))
+  // 화면에 보이는 썸네일과 같게, 가운데 기준 정사각형만 읽어요
+  const side = Math.min(image.naturalWidth, image.naturalHeight)
+  const sourceX = (image.naturalWidth - side) / 2
+  const sourceY = (image.naturalHeight - side) / 2
+  const width = Math.max(BAND_COUNT, Math.min(MAX_DIMENSION, side))
+  const height = width
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -20,7 +23,7 @@ function extractBandColors(image: HTMLImageElement): string[] {
   if (!context) {
     return []
   }
-  context.drawImage(image, 0, 0, width, height)
+  context.drawImage(image, sourceX, sourceY, side, side, 0, 0, width, height)
 
   const colors: string[] = []
   const bandHeight = height / BAND_COUNT

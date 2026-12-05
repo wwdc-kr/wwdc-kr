@@ -9,6 +9,8 @@ export interface CommunityEvent {
   date: string
   /** 여러 날 행사면 마지막 날 */
   endDate?: string
+  /** 날짜를 정확히 정하지 못했을 때 보여줄 문구. 예: '2026년 12월 중순 – 2027년 1월 23일'. 정렬과 예정/지난 판단은 date, endDate 로 해요 */
+  dateLabel?: string
   /** 예: '14:00 – 18:00' */
   time?: string
   /** 주관. 첫 번째가 대표로 보여요 */
@@ -21,6 +23,8 @@ export interface CommunityEvent {
   description?: string
   /** 신청 페이지나 소개 게시물 */
   url?: string
+  /** url 버튼 문구. 기본은 '행사 자세히 보기' */
+  urlLabel?: string
   thumbnail?: string
 }
 
@@ -162,14 +166,18 @@ function parseDate(date: string) {
 }
 
 /** '2026년 6월 17일 (수)', 여러 날이면 '2026년 6월 17일 (수) – 6월 18일 (목)' */
-export function formatEventDate(event: Pick<CommunityEvent, 'date' | 'endDate'>): string {
+export function formatEventDate(event: Pick<CommunityEvent, 'date' | 'endDate' | 'dateLabel'>): string {
+  if (event.dateLabel) {
+    return event.dateLabel
+  }
   const start = parseDate(event.date)
   const label = `${start.year}년 ${start.month}월 ${start.day}일 (${start.weekday})`
   if (!event.endDate || event.endDate === event.date) {
     return label
   }
   const end = parseDate(event.endDate)
-  return `${label} – ${end.month}월 ${end.day}일 (${end.weekday})`
+  const endYear = end.year === start.year ? '' : `${end.year}년 `
+  return `${label} – ${endYear}${end.month}월 ${end.day}일 (${end.weekday})`
 }
 
 /** 지난 이벤트 타임라인의 날짜 칸: '6월 17일', '2026 · 수요일' */

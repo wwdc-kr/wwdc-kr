@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useImageGradient } from '@/components/events/use-image-gradient'
-import { type CommunityEvent, formatEventDate, hostsLabel } from '@/lib/events'
+import { type CommunityEvent, formatEventDate, hostFullName, hostsLabel } from '@/lib/events'
 
 const CODE_OF_CONDUCT_URL = '/events/guidelines/code-of-conduct'
 /** 썸네일이 없을 때 쓰는 랜딩페이지 커뮤니티 배너와 같은 주황 그라데이션 */
@@ -133,13 +133,13 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
           </div>
           <div className="space-y-3">
             <div>
-              <h3 className="font-bold text-2xl leading-tight">{event.title}</h3>
+              <h3 className="break-keep font-bold text-2xl leading-tight">{event.title}</h3>
               {event.summary ? <p className="mt-1 line-clamp-2 text-sm text-white/85">{event.summary}</p> : null}
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-white/90">
               <MetaRow icon={<CalendarDays className="size-4" />}>{date}</MetaRow>
               <MetaRow icon={<MapPin className="size-4" />}>{event.place}</MetaRow>
-              <MetaRow icon={<Users className="size-4" />}>{hostsLabel(event.hosts)}</MetaRow>
+              <MetaRow icon={<Users className="size-4" />}>{hostsLabel(event.hosts.map(hostFullName))}</MetaRow>
             </div>
           </div>
         </div>
@@ -152,11 +152,11 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-5">
             <CommunityLogo className="size-12" />
             <div className="space-y-4">
-              <h3 className="font-bold text-2xl leading-tight">{event.title}</h3>
+              <h3 className="break-keep font-bold text-2xl leading-tight">{event.title}</h3>
               <div className="space-y-2 text-white/85">
                 <MetaRow icon={<CalendarDays className="size-4" />}>{date}</MetaRow>
                 <MetaRow icon={<MapPin className="size-4" />}>{place}</MetaRow>
-                <MetaRow icon={<Users className="size-4" />}>{event.hosts.join(', ')}</MetaRow>
+                <MetaRow icon={<Users className="size-4" />}>{event.hosts.map(hostFullName).join(', ')}</MetaRow>
               </div>
               {(event.description ?? event.summary) ? (
                 <p className="line-clamp-6 whitespace-pre-line break-keep text-sm text-white/75 leading-relaxed">
@@ -172,26 +172,28 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
                     tabIndex={expanded ? 0 : -1}
                     target="_blank"
                   >
-                    행사 자세히 보기
+                    {event.urlLabel ?? '행사 자세히 보기'}
                   </a>
                 ) : null}
                 <CodeOfConductButton tabIndex={expanded ? 0 : -1} />
               </div>
             </div>
           </div>
-          <div className="relative order-first h-44 w-full shrink-0 overflow-hidden rounded-[20px] md:order-none md:h-auto md:w-2/5">
+          {/* 썸네일은 언제나 가운데 기준 1:1 로 잘라요. 휴대폰은 위쪽에 작게, md 이상은 오른쪽 가운데에 */}
+          <div
+            className="relative order-first flex size-32 shrink-0 items-center justify-center self-start overflow-hidden rounded-[20px] md:order-none md:aspect-square md:size-auto md:w-2/5 md:self-center"
+            style={event.thumbnail ? undefined : { background: DEFAULT_GRADIENT }}
+          >
             {event.thumbnail ? (
               <Image
                 alt={`${event.title} 썸네일`}
                 className="object-cover"
                 fill
-                sizes="(min-width: 768px) 360px, 100vw"
+                sizes="(min-width: 768px) 360px, 128px"
                 src={event.thumbnail}
               />
             ) : (
-              <div className="flex size-full items-center justify-center" style={{ background: DEFAULT_GRADIENT }}>
-                <CommunityLogo className="size-28 opacity-90" />
-              </div>
+              <CommunityLogo className="size-1/2 opacity-90" />
             )}
           </div>
         </div>

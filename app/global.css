@@ -106,49 +106,66 @@ html {
   );
 }
 
-@media (hover: hover) {
-  .winner-card {
-    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .winner-art {
-    transition: border-radius 0.45s ease;
-  }
-  .winner-bg,
-  .winner-art-bg,
-  .winner-rest {
-    transition: opacity 0.4s ease;
-  }
-  .winner-band {
-    transform: translateY(16px);
-    transition:
-      opacity 0.35s ease,
-      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+.winner-card {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.winner-art {
+  transition: border-radius 0.45s ease;
+}
+.winner-bg,
+.winner-art-bg,
+.winner-rest {
+  transition: opacity 0.4s ease;
+}
+.winner-band {
+  transform: translateY(16px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
+/* 펼친 모습: 마우스는 올렸을 때, 키보드는 포커스했을 때, 휴대폰은 탭했을 때(data-open) */
+.winner-card:focus-visible .winner-art,
+.winner-card[data-open="true"] .winner-art {
+  border-radius: 0;
+}
+.winner-card:focus-visible .winner-bg,
+.winner-card[data-open="true"] .winner-bg {
+  opacity: 1;
+}
+.winner-card:focus-visible .winner-band,
+.winner-card[data-open="true"] .winner-band {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+.winner-card:focus-visible .winner-art-bg,
+.winner-card[data-open="true"] .winner-art-bg,
+.winner-card:focus-visible .winner-rest,
+.winner-card[data-open="true"] .winner-rest {
+  opacity: 0;
+}
+
+@media (hover: hover) {
   .winner-card:hover,
   .winner-card:focus-visible {
     z-index: 1;
     transform: scale(1.05);
     transition-delay: 0.05s;
   }
-  .winner-card:hover .winner-art,
-  .winner-card:focus-visible .winner-art {
+  .winner-card:hover .winner-art {
     border-radius: 0;
   }
-  .winner-card:hover .winner-bg,
-  .winner-card:focus-visible .winner-bg {
+  .winner-card:hover .winner-bg {
     opacity: 1;
   }
-  .winner-card:hover .winner-band,
-  .winner-card:focus-visible .winner-band {
+  .winner-card:hover .winner-band {
     opacity: 1;
     transform: none;
     transition-delay: 0.08s;
   }
   .winner-card:hover .winner-art-bg,
-  .winner-card:focus-visible .winner-art-bg,
-  .winner-card:hover .winner-rest,
-  .winner-card:focus-visible .winner-rest {
+  .winner-card:hover .winner-rest {
     opacity: 0;
   }
 }

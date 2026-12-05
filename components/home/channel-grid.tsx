@@ -24,7 +24,12 @@ function CommunityHero() {
     if (!frame) {
       return
     }
-    const open = () => setExpanded(canHover.matches)
+    // 휴대폰도 탭할 때마다 pointerenter 가 와요. 여기서 접으면 탭이 끝나기 전에 배너가 줄어들어 아래 타일이 눌려요
+    const open = () => {
+      if (canHover.matches) {
+        setExpanded(true)
+      }
+    }
     const close = () => {
       if (canHover.matches) {
         setExpanded(false)

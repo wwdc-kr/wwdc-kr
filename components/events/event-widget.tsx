@@ -57,7 +57,12 @@ function useExpandable() {
     const canHover = window.matchMedia('(hover: hover)')
     const open = () => setExpanded(true)
     const close = () => setExpanded(false)
-    const enter = () => setExpanded(canHover.matches)
+    // 휴대폰도 탭할 때마다 pointerenter 가 와요. 마우스일 때만 펼쳐야 탭 도중에 접히지 않아요
+    const enter = () => {
+      if (canHover.matches) {
+        open()
+      }
+    }
     const leave = () => {
       if (canHover.matches) {
         close()

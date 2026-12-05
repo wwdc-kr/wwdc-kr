@@ -11,7 +11,7 @@ const CORNER_RADIUS = 32
 const CORNER_SMOOTHING = 0.6
 
 /**
- * 커뮤니티 배너. 포인터를 올리면 3배 높이까지 펼쳐지며 밤하늘 위에 3D 지구가 떠요
+ * 커뮤니티 배너. 포인터를 올리면(휴대폰은 탭하면) 3배 높이까지 펼쳐지며 밤하늘 위에 3D 지구가 떠요
  * 펼쳐지는 만큼 아래 타일과 수상작 섹션이 밀려 내려가요
  */
 function CommunityHero() {
@@ -25,12 +25,25 @@ function CommunityHero() {
       return
     }
     const open = () => setExpanded(canHover.matches)
-    const close = () => setExpanded(false)
+    const close = () => {
+      if (canHover.matches) {
+        setExpanded(false)
+      }
+    }
+    // 커서가 없는 휴대폰·태블릿은 탭할 때마다 펼치고 접어요. 안의 링크를 누르면 그대로 이동
+    const toggle = (event: MouseEvent) => {
+      const clickedLink = event.target instanceof Element && event.target.closest('a')
+      if (!(canHover.matches || clickedLink)) {
+        setExpanded((value) => !value)
+      }
+    }
     frame.addEventListener('pointerenter', open)
     frame.addEventListener('pointerleave', close)
+    frame.addEventListener('click', toggle)
     return () => {
       frame.removeEventListener('pointerenter', open)
       frame.removeEventListener('pointerleave', close)
+      frame.removeEventListener('click', toggle)
     }
   }, [])
 

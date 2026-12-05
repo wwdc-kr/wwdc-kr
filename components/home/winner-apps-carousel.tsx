@@ -39,7 +39,7 @@ function AppIcon({ app, background, className }: { app: WinnerApp; background: s
  * 평소에는 앱 이름과 짧은 소개(tagline)만 보이고,
  * 포인터를 올리면 App Store '오늘의 앱' 카드처럼 커지며 개발자와 가치문장(introduction)이 나타나요
  */
-function Card({ app, index }: { app: WinnerApp; index: number }) {
+function Card({ app, index, open }: { app: WinnerApp; index: number; open: boolean }) {
   // 이웃한 카드끼리 색이 겹치지 않게 순서대로 돌려 써요
   const palette = PALETTES[index % PALETTES.length]
   const content: ReactNode = (
@@ -90,7 +90,7 @@ function Card({ app, index }: { app: WinnerApp; index: number }) {
     'winner-card relative flex w-[var(--winner-card-w)] flex-none snap-start flex-col overflow-hidden rounded-[18px] outline-none'
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: 키보드로도 카드를 펼쳐 개발자와 소개를 볼 수 있게 해요
-    <div className={className} tabIndex={0}>
+    <div className={className} data-open={open} data-slug={app.slug} tabIndex={0}>
       {content}
     </div>
   )
@@ -145,6 +145,10 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
   // 마지막으로 사람이 만지거나 자동으로 넘긴 시각. 여기서 AUTO_ADVANCE_MS 가 지나야 다음 칸으로
   const lastMoveRef = useRef(0)
   const frameRef = useRef<HTMLDivElement>(null)
+  // 커서가 없는 기기에서 탭해서 펼친 카드. 펼쳐 둔 동안은 자동 넘김을 멈춰요
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const openSlugRef = useRef<string | null>(null)
+  openSlugRef.current = openSlug
   const markInteraction = useCallback(() => {
     lastMoveRef.current = Date.now()
   }, [])
@@ -185,6 +189,27 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
     }
   }, [markInteraction])
 
+  // 휴대폰·태블릿: 카드를 탭하면 펼치고, 다시 탭하면 접어요. 다른 카드를 탭하면 그 카드로 바뀌어요
+  useEffect(() => {
+    const frame = frameRef.current
+    if (!frame) {
+      return
+    }
+    const canHover = window.matchMedia('(hover: hover)')
+    const toggle = (event: MouseEvent) => {
+      if (canHover.matches || !(event.target instanceof Element)) {
+        return
+      }
+      const slug = event.target.closest<HTMLElement>('.winner-card')?.dataset.slug
+      if (slug) {
+        setOpenSlug((current) => (current === slug ? null : slug))
+        markInteraction()
+      }
+    }
+    frame.addEventListener('click', toggle)
+    return () => frame.removeEventListener('click', toggle)
+  }, [markInteraction])
+
   const updateEdges = useCallback(() => {
     const scroller = scrollerRef.current
     if (!scroller) {
@@ -207,7 +232,7 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
     const timer = window.setInterval(() => {
       const scroller = scrollerRef.current
       const card = scroller?.querySelector<HTMLElement>('.winner-card')
-      if (!(scroller && card) || pausedRef.current || reducedMotion.matches || document.hidden) {
+      if (!(scroller && card) || pausedRef.current || openSlugRef.current || reducedMotion.matches || document.hidden) {
         lastMoveRef.current = Date.now()
         return
       }
@@ -251,7 +276,7 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
       <div className="mx-auto mb-7 flex max-w-[1120px] flex-wrap items-end justify-between gap-3 px-6">
         <div className="flex flex-col gap-1.5">
           <h2 className="font-bold text-[28px] tracking-[-0.6px] md:text-[34px]" id="winner-apps-heading">
-            한국 수상작
+            Swift Student Challenge 한국 수상작
           </h2>
           <p className="text-[17px] text-fd-muted-foreground">From Idea to App</p>
         </div>
@@ -273,7 +298,7 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
         >
           <div className="flex w-max gap-[var(--winner-gap)] px-[max(24px,calc((100vw-1072px)/2))] py-6">
             {apps.map((app, index) => (
-              <Card app={app} index={index} key={app.slug} />
+              <Card app={app} index={index} key={app.slug} open={openSlug === app.slug} />
             ))}
           </div>
         </div>

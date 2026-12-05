@@ -6,7 +6,17 @@ import { RootProvider } from 'fumadocs-ui/provider/next'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+const SITE_URL = 'https://wwdc.kr'
+const OG_IMAGE = {
+  url: '/og-main.png',
+  width: 1280,
+  height: 640,
+  alt: 'Community for Swift Students 로고',
+}
+
 export const metadata: Metadata = {
+  // 링크 미리보기(메신저·SNS)가 이미지를 찾을 수 있게 절대 주소의 기준을 정해요. 없으면 localhost 로 나가요
+  metadataBase: new URL(SITE_URL),
   title: '🇰🇷 Community for Swift Students & WWDC Winners Korea',
   description: 'Apple WWDC Scholarship 수상자들이 모여 Swift를 공부하는 학생들을 위한 커뮤니티를 만들어가고 있습니다.',
   openGraph: {
@@ -16,14 +26,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ko_KR',
     siteName: 'WWDC KR',
-    images: [
-      {
-        url: '/og-main.png',
-        width: 1200,
-        height: 630,
-        alt: 'WWDC KR 로고',
-      },
-    ],
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [OG_IMAGE],
   },
 }
 

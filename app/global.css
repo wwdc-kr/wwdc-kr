@@ -159,3 +159,63 @@ html {
     transform: none;
   }
 }
+
+/*
+ * 예정된 이벤트 위젯
+ * 평소: 썸네일 그라데이션 위에 핵심 정보
+ * 펼치면: 커뮤니티 배너처럼 높이가 커지며 검은 배경에 썸네일과 상세 내용이 나타나요. 아래 내용은 밀려 내려가요
+ */
+.event-widget {
+  height: 300px;
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s ease;
+}
+.event-widget[data-expanded="true"] {
+  height: 640px;
+}
+@media (min-width: 768px) {
+  .event-widget {
+    height: 256px;
+  }
+  .event-widget[data-expanded="true"] {
+    height: 520px;
+  }
+}
+.event-gradient {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.event-gradient[data-ready="true"] {
+  opacity: 1;
+}
+.event-night {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.event-widget[data-expanded="true"] .event-night {
+  opacity: 1;
+}
+.event-expanded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.event-collapsed {
+  transition: opacity 0.25s ease;
+}
+.event-widget[data-expanded="true"] .event-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+.event-widget[data-expanded="true"] .event-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-widget,
+  .event-gradient {
+    transition: none;
+  }
+}

@@ -1,12 +1,8 @@
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'
+import { HomeLayout } from 'fumadocs-ui/layouts/home'
 import type { ReactNode } from 'react'
 import { baseOptions } from '@/app/layout.config'
-import { source } from '@/lib/source'
 
+/** 이벤트 페이지는 랜딩페이지와 같은 상단 헤더만 쓰고 왼쪽 메뉴는 두지 않아요 */
 export default function Layout({ children }: { children: ReactNode }) {
-  return (
-    <DocsLayout sidebar={{ defaultOpenLevel: 0 }} tree={source.pageTree} {...baseOptions}>
-      {children}
-    </DocsLayout>
-  )
+  return <HomeLayout {...baseOptions}>{children}</HomeLayout>
 }

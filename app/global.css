@@ -15,20 +15,207 @@ html {
   font-family: var(--font-sans);
 }
 
-/* Custom cursor styles for motion-plus */
-@media (pointer: fine) {
-  body {
-    cursor: none;
-  }
-
-  a,
-  button,
-  [role="button"] {
-    cursor: none;
+/*
+ * 커뮤니티 배너
+ * 포인터를 올리면 3배 높이로 펼쳐지며 밤하늘로 바뀌고 3D 지구가 떠요. 벗어나면 스르륵 원래대로
+ */
+.community-night,
+.community-globe {
+  opacity: 0;
+}
+.community-hero {
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s ease;
+}
+.community-night,
+.community-globe {
+  transition: opacity 0.5s ease;
+}
+.community-hero[data-expanded="true"] {
+  height: 528px;
+}
+.community-hero[data-expanded="true"] .community-night {
+  opacity: 1;
+}
+/* 펼치면 아래 글귀가 바뀌고 태극기 밑에 소개 문구가 나타나요 */
+.community-expanded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.community-collapsed {
+  transition: opacity 0.25s ease;
+}
+.community-hero[data-expanded="true"] .community-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+.community-hero[data-expanded="true"] .community-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+.community-hero[data-expanded="true"] .community-globe {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .community-hero {
+    transition: none;
   }
 }
 
-.cursor {
+/*
+ * 수상작 캐러셀
+ * 평소: 그림 + 이름 + 짧은 소개
+ * 포인터를 올리면: 카드가 커지고, 썸네일 그라데이션이 카드 아래까지 이어지며
+ *   연도는 그대로 두고, 아래에 개발자와 가치문장이 흰 글씨로 떠요 (App Store '오늘의 앱' 카드처럼)
+ * 벗어나면: 스르륵 원래대로
+ */
+/* 휴대폰은 한 장 + 다음 카드 살짝, 태블릿 이상은 콘텐츠 폭에 3장이 꽉 차게 */
+.winner-carousel {
+  --winner-gap: 16px;
+  --winner-card-w: 72vw;
+}
+@media (min-width: 768px) {
+  .winner-carousel {
+    --winner-gap: 24px;
+    --winner-card-w: calc(
+      (min(100vw, 1120px) - 48px - 2 * var(--winner-gap)) /
+      3
+    );
+  }
+}
+.winner-art {
+  border-radius: 14px;
+}
+.winner-bg,
+.winner-band {
+  opacity: 0;
+}
+/* 흰 글씨가 읽히도록 아래로 갈수록 살짝 어둡게. 카드 전체에 한 장으로 깔아 이음새가 없어요 */
+.winner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0) 30%,
+    rgb(0 0 0 / 0.42) 100%
+  );
+}
+
+@media (hover: hover) {
+  .winner-card {
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .winner-art {
+    transition: border-radius 0.45s ease;
+  }
+  .winner-bg,
+  .winner-art-bg,
+  .winner-rest {
+    transition: opacity 0.4s ease;
+  }
+  .winner-band {
+    transform: translateY(16px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .winner-card:hover,
+  .winner-card:focus-visible {
+    z-index: 1;
+    transform: scale(1.05);
+    transition-delay: 0.05s;
+  }
+  .winner-card:hover .winner-art,
+  .winner-card:focus-visible .winner-art {
+    border-radius: 0;
+  }
+  .winner-card:hover .winner-bg,
+  .winner-card:focus-visible .winner-bg {
+    opacity: 1;
+  }
+  .winner-card:hover .winner-band,
+  .winner-card:focus-visible .winner-band {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+  .winner-card:hover .winner-art-bg,
+  .winner-card:focus-visible .winner-art-bg,
+  .winner-card:hover .winner-rest,
+  .winner-card:focus-visible .winner-rest {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .winner-card:hover,
+  .winner-card:focus-visible {
+    transform: none;
+  }
+}
+
+/*
+ * 예정된 이벤트 위젯
+ * 평소: 썸네일 그라데이션 위에 핵심 정보
+ * 펼치면: 커뮤니티 배너처럼 높이가 커지며 검은 배경에 썸네일과 상세 내용이 나타나요. 아래 내용은 밀려 내려가요
+ */
+.event-widget {
+  height: 300px;
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.6s ease;
+}
+.event-widget[data-expanded="true"] {
+  height: 640px;
+}
+@media (min-width: 768px) {
+  .event-widget {
+    height: 256px;
+  }
+  .event-widget[data-expanded="true"] {
+    height: 520px;
+  }
+}
+.event-gradient {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.event-gradient[data-ready="true"] {
+  opacity: 1;
+}
+.event-night {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.event-widget[data-expanded="true"] .event-night {
+  opacity: 1;
+}
+.event-expanded {
+  opacity: 0;
   pointer-events: none;
-  z-index: 9999;
+  transition: opacity 0.35s ease;
+}
+.event-collapsed {
+  transition: opacity 0.25s ease;
+}
+.event-widget[data-expanded="true"] .event-expanded {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+.event-widget[data-expanded="true"] .event-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-widget,
+  .event-gradient {
+    transition: none;
+  }
 }

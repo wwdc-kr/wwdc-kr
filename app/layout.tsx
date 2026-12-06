@@ -53,6 +53,8 @@ export default function Layout({ children }: { children: ReactNode }) {
               type: 'static',
             },
           }}
+          // 기기 설정과 관계없이 다크 모드로 고정해요
+          theme={{ forcedTheme: 'dark', defaultTheme: 'dark' }}
         >
           {children}
         </RootProvider>

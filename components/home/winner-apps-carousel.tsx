@@ -3,8 +3,11 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import type { WinnerApp } from '@/lib/winner-apps'
 
-const ADD_WINNER_APP_URL = 'https://github.com/wwdc-kr/submissions'
+/** 자리 표시: 수상작 목록 페이지가 아직 없어요 */
+const ALL_WINNER_APPS_URL = '#'
 const MAX_CONTENT_WIDTH = 1120
+/** 휴대폰 16px, 태블릿 이상 24px 좌우 여백 */
+const PAGE_INSET_MOBILE = 16
 const PAGE_INSET = 24
 /** 가만히 두면 이 간격마다 한 칸씩 넘어가요 */
 const AUTO_ADVANCE_MS = 3000
@@ -262,7 +265,8 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
     }
     const gap = Number.parseFloat(getComputedStyle(scroller.firstElementChild ?? scroller).columnGap) || 0
     // 한 화면에 보이는 카드 수만큼 넘겨요 (데스크톱 3장)
-    const content = Math.min(scroller.clientWidth, MAX_CONTENT_WIDTH) - PAGE_INSET * 2
+    const inset = window.matchMedia('(min-width: 768px)').matches ? PAGE_INSET : PAGE_INSET_MOBILE
+    const content = Math.min(scroller.clientWidth, MAX_CONTENT_WIDTH) - inset * 2
     const perPage = Math.max(1, Math.floor((content + gap + 1) / (card.offsetWidth + gap)))
     scroller.scrollBy({ left: direction * perPage * (card.offsetWidth + gap), behavior: 'smooth' })
   }
@@ -272,31 +276,34 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
   }
 
   return (
-    <section aria-labelledby="winner-apps-heading" className="winner-carousel w-full pt-10 pb-6">
-      <div className="mx-auto mb-7 flex max-w-[1120px] flex-wrap items-end justify-between gap-3 px-6">
+    <section
+      aria-labelledby="winner-apps-heading"
+      className="winner-carousel relative z-10 -mb-[67px] w-full pt-12 pb-2 md:-mb-[51px] md:pt-16"
+    >
+      <div className="mx-auto mb-7 flex max-w-[1120px] flex-wrap items-end justify-between gap-x-3 gap-y-1.5 px-4 md:px-6">
         <div className="flex flex-col gap-1.5">
-          <h2 className="font-bold text-[28px] tracking-[-0.6px] md:text-[34px]" id="winner-apps-heading">
-            Swift Student Challenge 한국 수상작
+          {/* 휴대폰은 작은 주황 라벨이 제목 위, 데스크톱은 회색 설명이 제목 아래 */}
+          <p className="order-first font-bold text-[#FF9500] text-sm md:order-last md:font-normal md:text-[17px] md:text-fd-muted-foreground">
+            한국 수상작
+          </p>
+          <h2 className="break-keep font-bold text-[28px] tracking-[-0.6px] md:text-[34px]" id="winner-apps-heading">
+            Swift Student Challenge 수상작 {apps.length}개
           </h2>
-          <p className="text-[17px] text-fd-muted-foreground">From Idea to App</p>
         </div>
         <a
-          className="py-2.5 text-[#0047A0] text-[17px] hover:underline dark:text-[#6AA6FF]"
-          href={ADD_WINNER_APP_URL}
-          rel="noopener noreferrer"
-          target="_blank"
+          className="font-bold text-[#6AA6FF] text-sm hover:underline md:py-0.5 md:font-normal md:text-[17px]"
+          href={ALL_WINNER_APPS_URL}
         >
-          내 수상작 등록하기 ›
+          수상작 모두 보기 ›
         </a>
       </div>
       <div className="relative" ref={frameRef}>
         <div
-          className="winner-scroller snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="winner-scroller snap-x snap-mandatory scroll-px-4 overflow-x-auto scroll-smooth [scrollbar-width:none] md:scroll-px-[max(24px,calc((100%-1072px)/2))] [&::-webkit-scrollbar]:hidden"
           onScroll={updateEdges}
           ref={scrollerRef}
-          style={{ scrollPaddingInline: 'max(24px, calc((100% - 1072px) / 2))' }}
         >
-          <div className="flex w-max gap-[var(--winner-gap)] px-[max(24px,calc((100vw-1072px)/2))] py-6">
+          <div className="flex w-max gap-[var(--winner-gap)] px-4 py-6 md:px-[max(24px,calc((100vw-1072px)/2))]">
             {apps.map((app, index) => (
               <Card app={app} index={index} key={app.slug} open={openSlug === app.slug} />
             ))}

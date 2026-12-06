@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { DISCORD_URL, GITHUB_URL, INSTAGRAM_URL } from '@/lib/links'
 
-const SECTION = 'mx-auto w-full max-w-[1120px] px-4 py-12 md:px-6 md:py-16'
-const HEADING = 'font-bold text-[28px] text-[#EBEBEB] leading-tight tracking-[-0.6px] md:text-[34px]'
+export const SECTION = 'mx-auto w-full max-w-[1120px] px-4 py-12 md:px-6 md:py-16'
+export const HEADING = 'font-bold text-[28px] text-[#EBEBEB] leading-tight tracking-[-0.6px] md:text-[34px]'
 
 /** 자리 표시: 실제 사진·후기가 정해지면 바꿔요 */
 const PHOTOS = [
@@ -64,6 +64,29 @@ const CHANNELS = [
   { name: '파트너 문의', description: '장소·후원·공동 개최', action: '문의하기', href: '#' },
 ] as const
 
+export interface ChannelCardProps {
+  name: string
+  description: string
+  action: string
+  href: string
+}
+
+/** 이름, 한 줄 설명, 파란 동작 링크로 된 카드. '#' 이면 자리 표시 */
+export function ChannelCard({ name, description, action, href }: ChannelCardProps) {
+  const external = href.startsWith('http')
+  return (
+    <a
+      className="group flex h-full flex-col gap-3 rounded-[18px] bg-[#191919] p-5 transition-colors hover:bg-[#212121]"
+      href={href}
+      {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
+    >
+      <span className="font-bold text-[#EBEBEB] text-lg leading-7">{name}</span>
+      <span className="text-fd-muted-foreground text-sm leading-5">{description}</span>
+      <span className="font-bold text-[#6AA6FF] text-sm leading-5 group-hover:underline">{action} ›</span>
+    </a>
+  )
+}
+
 export function ChannelsBlock() {
   return (
     <section aria-labelledby="channels-heading" className={`${SECTION} scroll-mt-16`} id="channels">
@@ -71,24 +94,11 @@ export function ChannelsBlock() {
         참여 채널
       </h2>
       <ul className="grid gap-3 md:grid-cols-5 md:gap-5">
-        {CHANNELS.map((channel) => {
-          const external = channel.href.startsWith('http')
-          return (
-            <li key={channel.name}>
-              <a
-                className="group flex h-full flex-col gap-3 rounded-[18px] bg-[#191919] p-5 transition-colors hover:bg-[#212121]"
-                href={channel.href}
-                {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
-              >
-                <span className="font-bold text-[#EBEBEB] text-lg leading-7">{channel.name}</span>
-                <span className="text-fd-muted-foreground text-sm leading-5">{channel.description}</span>
-                <span className="font-bold text-[#6AA6FF] text-sm leading-5 group-hover:underline">
-                  {channel.action} ›
-                </span>
-              </a>
-            </li>
-          )
-        })}
+        {CHANNELS.map((channel) => (
+          <li key={channel.name}>
+            <ChannelCard {...channel} />
+          </li>
+        ))}
       </ul>
     </section>
   )

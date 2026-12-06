@@ -16,7 +16,7 @@ function shortDate(date: string) {
 }
 
 /** 빌드한 날이 아니라 방문한 날 기준으로 신청 중인 행사를 골라요 */
-function useToday(initialToday: string) {
+export function useToday(initialToday: string) {
   const [today, setToday] = useState(initialToday)
   useEffect(() => {
     setToday(todayInSeoul())
@@ -67,11 +67,21 @@ function Detail({ label, children }: { label: string; children: string }) {
   )
 }
 
-const CARD = 'flex w-full flex-col rounded-[18px] bg-[#1A1A1A] p-6 md:w-[440px] md:flex-none md:p-7'
+const CARD = 'flex w-full flex-col rounded-[18px] bg-[#1A1A1A] p-6 md:p-7'
+/** 히어로 안에서는 오른쪽 440px 칸 */
+const HERO_CARD_WIDTH = 'md:w-[440px] md:flex-none'
 
-function EventCard({ event, colors }: { event: CommunityEvent; colors: ButtonColors }) {
+function EventCard({
+  event,
+  colors,
+  className = '',
+}: {
+  event: CommunityEvent
+  colors: ButtonColors
+  className?: string
+}) {
   return (
-    <div className={`${CARD} gap-4`}>
+    <div className={`${CARD} gap-4 ${className}`}>
       <span className="self-start rounded-full bg-[#FF9500] px-2.5 py-[3px] text-white text-xs">신청 중</span>
       <h2 className="break-keep font-bold text-[#EBEBEB] text-lg leading-[25px]">{event.title}</h2>
       {event.summary && <p className="break-keep text-fd-muted-foreground text-sm leading-5">{event.summary}</p>}
@@ -88,9 +98,9 @@ function EventCard({ event, colors }: { event: CommunityEvent; colors: ButtonCol
   )
 }
 
-function EmptyCard({ lastEvent }: { lastEvent?: CommunityEvent }) {
+function EmptyCard({ lastEvent, className = '' }: { lastEvent?: CommunityEvent; className?: string }) {
   return (
-    <div className={`${CARD} gap-3`}>
+    <div className={`${CARD} gap-3 ${className}`}>
       <h2 className="font-bold text-fd-muted-foreground text-sm leading-5">지금 신청 중인 행사가 없습니다</h2>
       <p className="break-keep text-[#EBEBEB] text-[15px] leading-[22px]">
         Community for Swift Students에서는 매년 수상자들과 학생 개발자들을 위한 이벤트를 진행하고 있습니다. 이벤트가
@@ -166,8 +176,33 @@ export function Hero({
             )}
           </div>
         </div>
-        {event ? <EventCard colors={colors} event={event} /> : <EmptyCard lastEvent={past[0]} />}
+        {event ? (
+          <EventCard className={HERO_CARD_WIDTH} colors={colors} event={event} />
+        ) : (
+          <EmptyCard className={HERO_CARD_WIDTH} lastEvent={past[0]} />
+        )}
       </div>
     </section>
   )
+}
+
+/**
+ * 신청 중인 행사 카드, 없으면 인스타그램 안내 카드. 홈 히어로 밖(SSC 가이드 등)에서 써요
+ */
+export function UpcomingEventCard({
+  buttonColors,
+  initialToday,
+  className,
+}: {
+  buttonColors: Record<string, ButtonColors>
+  initialToday: string
+  className?: string
+}) {
+  const { upcoming, past } = splitEvents(useToday(initialToday))
+  const event = upcoming[0]
+  if (!event) {
+    return <EmptyCard className={className} lastEvent={past[0]} />
+  }
+  const colors = (event.thumbnail && buttonColors[event.thumbnail]) || COMMUNITY_BUTTON
+  return <EventCard className={className} colors={colors} event={event} />
 }

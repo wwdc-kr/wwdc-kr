@@ -20,7 +20,7 @@ export const baseOptions: BaseLayoutProps = {
     { type: 'main', text: '소개', url: '/docs', active: 'nested-url' },
     { type: 'main', text: '행사', url: '/events', active: 'nested-url' },
     { type: 'main', text: 'Swift Students Cafe', url: '/#cafe', active: 'none' },
-    { type: 'main', text: 'SSC 가이드', url: '/docs/applying', active: 'none' },
+    { type: 'main', text: 'SSC 가이드', url: '/ssc-guide', active: 'url' },
     { type: 'main', text: '수상작', url: '/#winner-apps-heading', active: 'none' },
     {
       type: 'custom',

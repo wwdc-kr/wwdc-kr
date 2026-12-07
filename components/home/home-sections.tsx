@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { DISCORD_URL, GITHUB_URL, INSTAGRAM_URL } from '@/lib/links'
+import { ChannelWidgets } from '@/components/home/channel-widgets'
 
 export const SECTION = 'mx-auto w-full max-w-[1120px] px-4 py-12 md:px-6 md:py-16'
 export const HEADING = 'font-bold text-[28px] text-[#EBEBEB] leading-tight tracking-[-0.6px] md:text-[34px]'
@@ -61,15 +61,6 @@ export function StoriesBlock() {
   )
 }
 
-/** 링크가 정해지지 않은 채널은 '#' 자리 표시 */
-const CHANNELS = [
-  { name: '디스코드', description: '스터디와 챌린지 소식', action: '들어가기', href: DISCORD_URL },
-  { name: '인스타그램', description: '새 행사를 가장 먼저', action: '팔로우', href: INSTAGRAM_URL },
-  { name: 'Luma 캘린더', description: '구독하면 새 행사 알림', action: '구독하기', href: '#' },
-  { name: 'GitHub', description: '수상작 코드와 제출작', action: '둘러보기', href: GITHUB_URL },
-  { name: '파트너 문의', description: '장소·후원·공동 개최', action: '문의하기', href: '#' },
-] as const
-
 export interface ChannelCardProps {
   name: string
   description: string
@@ -104,13 +95,7 @@ export function ChannelsBlock() {
       <h2 className={`${HEADING} mb-6`} id="channels-heading">
         참여 채널
       </h2>
-      <ul className="grid gap-3 md:grid-cols-5 md:gap-5">
-        {CHANNELS.map((channel) => (
-          <li key={channel.name}>
-            <ChannelCard {...channel} />
-          </li>
-        ))}
-      </ul>
+      <ChannelWidgets />
     </section>
   )
 }

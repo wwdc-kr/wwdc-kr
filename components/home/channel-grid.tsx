@@ -78,7 +78,7 @@ function CommunityHero() {
           </p>
           <Link
             className="mt-3 inline-flex items-center rounded-full bg-white px-4 py-2 font-semibold text-black text-sm transition-colors hover:bg-white/85"
-            href="/docs"
+            href="/ssc-guide"
             tabIndex={expanded ? 0 : -1}
           >
             자세히 보기

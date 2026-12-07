@@ -4,16 +4,17 @@ import { ChannelCard, HEADING, HomeFooter, SECTION } from '@/components/home/hom
 import { Schedule, type ScheduleItem } from '@/components/ssc-guide/schedule'
 import { getEventButtonColors } from '@/lib/event-colors'
 import { EVENTS, todayInSeoul } from '@/lib/events'
-import { DISCORD_URL } from '@/lib/links'
+import { DISCORD_URL, INSTAGRAM_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
-  title: 'Swift Student Challenge 가이드 | Community for Swift Students',
-  description: 'Swift Student Challenge 참가 자격, 제출 조건, 연간 일정과 준비 자료',
+  title: '소개 | Community for Swift Students',
+  description: 'Community for Swift Students 소개와 Swift Student Challenge 참가 자격, 제출 조건, 연간 일정, 준비 자료',
 }
 
 const APPLE_SSC_URL = 'https://developer.apple.com/kr/swift-student-challenge/'
 const SUBMISSIONS_URL = 'https://github.com/wwdc-kr/submissions'
 const TALKS_URL = 'https://github.com/wwdc-kr/community-for-swift-students'
+const SCHOLARS_URL = 'https://www.wwdcscholars.com/'
 
 /** swift.org 의 Swift 로고(새 모양)에서 새 path 만 가져왔어요 */
 const SWIFT_BIRD_PATH =
@@ -36,22 +37,13 @@ const ELIGIBILITY = [
       '고등학교 졸업 후 6개월 이내에 진학 예정',
     ],
   },
-  { label: '공통 조건', items: ['개발자로 전업 근무 중이 아님', 'Apple 개발자로 무료 등록'] },
+  { label: '공통 조건', items: ['개발자로 정규직 근무 중이 아님', 'Apple 개발자로 무료 등록'] },
 ] as const
 
 const CONDITIONS = [
-  { label: '제출 형식', value: 'Xcode 앱 또는\n앱 플레이그라운드(ZIP)' },
-  { label: '파일 크기', value: 'ZIP 500MB 이하' },
+  { label: '제출 형식', value: 'Xcode 앱 또는\n앱 플레이그라운드' },
   { label: '경험 시간', value: '3분 안에 경험' },
-  { label: '네트워크', value: '네트워크 없이 동작' },
-  { label: '언어', value: '모든 내용 영어' },
-  { label: '작업 인원', value: '혼자 작업' },
-  { label: '개발 도구', value: 'Xcode 27 또는\nSwift Playground\n4.7 이상' },
-  // '모든 Apple 플랫폼'은 붙여 써서 좁은 화면에서도 한 덩어리로 줄이 바뀌어요
-  { label: '플랫폼', value: '2027년부터 모든\u00a0Apple\u00a0플랫폼' },
-  // 앱 조건 뒤에 제출 서류 두 가지를 모아요
-  { label: '글 답변', value: '제출 양식 질문에\n직접 쓴 영어 답변' },
-  { label: '재학 증명', value: '재학 증명 서류와\n학교 담당자 연락처' },
+  { label: '네트워크', value: '오프라인에서 동작' },
 ] as const
 
 const REWARDS = [
@@ -116,21 +108,48 @@ function ConditionCard({ label, value, className = 'p-5' }: { label: string; val
   )
 }
 
+/** 커뮤니티 소개(머리말)와 SSC 배너 */
 function Banner() {
   return (
     <section
-      aria-labelledby="ssc-heading"
-      className="mx-auto w-full max-w-[1120px] px-4 pt-8 pb-12 md:px-6 md:pt-12 md:pb-16"
+      aria-labelledby="about-heading"
+      className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-4 pt-8 pb-12 md:gap-12 md:px-6 md:pt-12 md:pb-16"
     >
-      <div className="flex h-[420px] flex-col justify-center gap-5 rounded-[32px] bg-[linear-gradient(to_right_bottom,#33B6E8_0%,#3B3CC4_50%,#1C0F5E_100%)] p-5 text-white md:h-[460px] md:p-12">
-        <SwiftLogo className="size-10 md:size-12" />
-        <h1
-          className="font-black text-[36px] leading-[1.15] tracking-[-1px] md:text-[64px] md:leading-none md:tracking-[-2px]"
-          id="ssc-heading"
-        >
-          Swift Student <br className="md:hidden" />
-          Challenge
+      <div className="flex flex-col gap-3">
+        <h1 className={HEADING} id="about-heading">
+          Community for <br className="md:hidden" />
+          Swift Students
         </h1>
+        <p className="flex flex-col text-base text-fd-muted-foreground leading-6 md:text-lg md:leading-7">
+          {/* 휴대폰에서는 문장마다 의미 단위로 한 번 더 나눠요 */}
+          <span>
+            Swift Student Challenge 수상자들이 <br className="md:hidden" />
+            운영하는 학생 개발자 커뮤니티입니다
+          </span>
+          <span>
+            행사를 열고 디스코드에서 <br className="md:hidden" />
+            스터디와 챌린지 소식을 나눕니다
+          </span>
+        </p>
+      </div>
+      <section
+        aria-labelledby="ssc-heading"
+        className="flex h-[420px] flex-col justify-center gap-5 rounded-[32px] bg-[linear-gradient(to_right_bottom,#33B6E8_0%,#3B3CC4_50%,#1C0F5E_100%)] p-5 text-white md:h-[460px] md:p-12"
+      >
+        <SwiftLogo className="size-10 md:size-12" />
+        <div className="flex flex-col gap-3">
+          <h2
+            className="font-black text-[36px] leading-[1.15] tracking-[-1px] md:text-[64px] md:leading-none md:tracking-[-2px]"
+            id="ssc-heading"
+          >
+            Swift Student <br className="md:hidden" />
+            Challenge
+          </h2>
+          <p className="text-base text-white/85 leading-6 md:text-lg md:leading-7">
+            Apple이 학생 개발자를 위해 <br className="md:hidden" />
+            매년 여는 챌린지
+          </p>
+        </div>
         <dl className="flex flex-col gap-1 md:flex-row md:gap-7">
           <div className="flex items-baseline gap-2">
             <dt className="text-[15px] text-white/75">주관</dt>
@@ -149,7 +168,7 @@ function Banner() {
         >
           더 알아보기 ↗
         </a>
-      </div>
+      </section>
     </section>
   )
 }
@@ -189,9 +208,9 @@ export default async function SscGuidePage() {
         <h2 className={`${HEADING} mb-6`} id="conditions-heading">
           제출 조건
         </h2>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+        <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
           {CONDITIONS.map((condition) => (
-            <ConditionCard className="px-3 py-5 md:p-5" key={condition.label} {...condition} />
+            <ConditionCard key={condition.label} {...condition} />
           ))}
         </ul>
       </section>
@@ -237,6 +256,25 @@ export default async function SscGuidePage() {
               href={TALKS_URL}
               name="지난 행사 발표 자료"
             />
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="winners-heading" className={SECTION}>
+        <h2 className={`${HEADING} mb-6`} id="winners-heading">
+          수상자 안내
+        </h2>
+        <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
+          <li>
+            <ChannelCard
+              action="안내 보기"
+              description="수상자는 메시지를 보내주시면 초대 안내를 드립니다"
+              href={INSTAGRAM_URL}
+              name="GitHub Organization 초대"
+            />
+          </li>
+          <li>
+            <ChannelCard action="열기 ↗" description="wwdcscholars.com" href={SCHOLARS_URL} name="전 세계 수상자" />
           </li>
         </ul>
       </section>

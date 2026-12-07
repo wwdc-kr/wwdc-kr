@@ -10,7 +10,7 @@ const MAX_CONTENT_WIDTH = 1120
 const PAGE_INSET_MOBILE = 16
 const PAGE_INSET = 24
 /** 가만히 두면 이 간격마다 한 칸씩 넘어가요 */
-const AUTO_ADVANCE_MS = 3000
+const AUTO_ADVANCE_MS = 2500
 const AUTO_TICK_MS = 500
 
 /** 로고가 없는 앱은 앱 이름 첫 글자 아이콘으로 보여 줘요. wash 는 카드 그림 색 */
@@ -287,7 +287,7 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
             한국 수상작
           </p>
           <h2 className="break-keep font-bold text-[28px] tracking-[-0.6px] md:text-[34px]" id="winner-apps-heading">
-            Swift Student Challenge 수상작 {apps.length}개
+            Swift Student Challenge 수상작
           </h2>
         </div>
         <a

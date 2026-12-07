@@ -1,55 +1,61 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { DISCORD_URL, GITHUB_URL, INSTAGRAM_URL } from '@/lib/links'
 
 export const SECTION = 'mx-auto w-full max-w-[1120px] px-4 py-12 md:px-6 md:py-16'
 export const HEADING = 'font-bold text-[28px] text-[#EBEBEB] leading-tight tracking-[-0.6px] md:text-[34px]'
 
-/** 자리 표시: 실제 사진·후기가 정해지면 바꿔요 */
+/**
+ * 원본은 '행사 이미지' 폴더에 있고, 줄여서 public/stories 에 두었어요 (1000×750)
+ * 첫 사진은 두 칸을 차지해서 1600×600으로 잘랐어요. 11장 + 한 칸 더 = 데스크톱 4칸 × 3줄
+ */
 const PHOTOS = [
-  '[Swift Students Cafe 서울 · 2026년 2월]',
-  '[SSC 시작하기 · 2026년 1월]',
-  '[Swift Students Cafe 포항 · 2026년 6월]',
-  '[WWDC26 워치 파티]',
+  { src: '/stories/2026-06-swift-students-cafe-pohang.jpg', caption: '포항 · 26년 6월' },
+  { src: '/stories/2026-04-swift-students-cafe-tokyo.jpg', caption: '도쿄 · 26년 4월' },
+  { src: '/stories/2026-04-swift-students-cafe-tokyo-2.jpg', caption: '도쿄 · 26년 4월' },
+  { src: '/stories/2026-02-swift-students-cafe-seoul.jpg', caption: '서울 · 26년 2월' },
+  { src: '/stories/2026-01-ssc-getting-started-seoul.jpg', caption: '서울 · 26년 1월' },
+  { src: '/stories/2026-01-ssc-getting-started-tokyo.jpg', caption: '도쿄 · 26년 1월' },
+  { src: '/stories/2026-01-ssc-getting-started-singapore.jpg', caption: '싱가포르 · 26년 1월' },
+  { src: '/stories/2026-01-swift-students-cafe-founders-winners.jpg', caption: '도쿄 · 26년 1월' },
+  { src: '/stories/2025-06-wwdc25-watch-party.jpg', caption: '서울 · 25년 6월' },
+  { src: '/stories/2025-01-winners-day.jpg', caption: '서울 · 25년 1월' },
+  { src: '/stories/2025-community-for-swift-students.jpg', caption: '서울 · 25년' },
 ] as const
 
-const QUOTES = [
-  { quote: '[실제 참가자 후기 · ‘처음이었는데…’ 같은 입문자 목소리]', by: '[이름 · 행사명 · 첫 참가]' },
-  { quote: '[실제 참가자 후기 · ‘처음이었는데…’ 같은 입문자 목소리]', by: '[이름 · 행사명 · 첫 참가]' },
-  { quote: '[실제 참가자 후기 · ‘처음이었는데…’ 같은 입문자 목소리]', by: '[이름 · 행사명]' },
-] as const
-
-/** 현장 사진과 참가 후기. 승인 전 제안이라 배지를 달고 자리 표시로 채워요 */
+/**
+ * 행사 현장 사진
+ * 높이는 칸 안의 빈 div 가 비율로 정해요. 칸(li) 자체에 aspect-ratio 를 주면 격자가 늘이는 브라우저(Safari 등)에서 납작해져요
+ * 첫 사진은 두 칸. 데스크톱에서는 같은 줄 사진 높이에 맞춰 늘어나요
+ */
 export function StoriesBlock() {
   return (
     <section aria-labelledby="stories-heading" className={SECTION}>
-      <div className="mb-6 flex flex-col items-start gap-2">
-        <span className="rounded-full border border-fd-muted-foreground border-dashed px-2.5 py-[3px] text-fd-muted-foreground text-xs">
-          제안 · 승인 전
-        </span>
-        <h2 className={HEADING} id="stories-heading">
-          현장 사진과 참가 후기
-        </h2>
-      </div>
+      <h2 className={`${HEADING} mb-6`} id="stories-heading">
+        현장 사진
+      </h2>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
-        {PHOTOS.map((caption) => (
-          <li
-            className="flex aspect-[250/196] items-end overflow-hidden rounded-2xl bg-[#212121] p-3 max-md:aspect-[165/122]"
-            key={caption}
-          >
-            <span className="truncate rounded-xl bg-[#1A1A1A] px-2 py-1 text-fd-muted-foreground text-xs">
-              {caption}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3 md:gap-6">
-        {QUOTES.map(({ quote, by }, index) => (
-          // 자리 표시라 문구가 같아서 순서로 구분해요
-          <li className="flex flex-col gap-4 rounded-[20px] bg-[#191919] p-6" key={index}>
-            <p className="break-keep text-[17px] text-fd-muted-foreground leading-6">“{quote}”</p>
-            <p className="text-[13px] text-fd-muted-foreground leading-[21px]">{by}</p>
-          </li>
-        ))}
+        {PHOTOS.map(({ src, caption }, index) => {
+          const featured = index === 0
+          return (
+            <li
+              className={`relative overflow-hidden rounded-2xl bg-[#212121] ${featured ? 'col-span-2' : ''}`}
+              key={src}
+            >
+              <div className={featured ? 'aspect-[165/61] md:hidden' : 'aspect-[165/122] md:aspect-[250/196]'} />
+              <Image
+                alt={caption}
+                className="object-cover"
+                fill
+                sizes={featured ? '(min-width: 768px) 520px, 100vw' : '(min-width: 768px) 250px, 50vw'}
+                src={src}
+              />
+              <span className="absolute bottom-3 left-3 max-w-[calc(100%-24px)] truncate rounded-lg bg-[rgba(0,0,0,0.6)] px-2 py-1 text-white text-xs">
+                {caption}
+              </span>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
@@ -71,6 +77,9 @@ export interface ChannelCardProps {
   href: string
 }
 
+/** 동작 문구가 이미 › 나 ↗ 로 끝나면 › 를 더 붙이지 않아요 */
+const ENDS_WITH_ARROW = /[›↗]$/
+
 /** 이름, 한 줄 설명, 파란 동작 링크로 된 카드. '#' 이면 자리 표시 */
 export function ChannelCard({ name, description, action, href }: ChannelCardProps) {
   const external = href.startsWith('http')
@@ -82,7 +91,9 @@ export function ChannelCard({ name, description, action, href }: ChannelCardProp
     >
       <span className="font-bold text-[#EBEBEB] text-lg leading-7">{name}</span>
       <span className="text-fd-muted-foreground text-sm leading-5">{description}</span>
-      <span className="font-bold text-[#6AA6FF] text-sm leading-5 group-hover:underline">{action} ›</span>
+      <span className="font-bold text-[#6AA6FF] text-sm leading-5 group-hover:underline">
+        {ENDS_WITH_ARROW.test(action) ? action : `${action} ›`}
+      </span>
     </a>
   )
 }

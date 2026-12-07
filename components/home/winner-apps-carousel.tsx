@@ -3,8 +3,6 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import type { WinnerApp } from '@/lib/winner-apps'
 
-/** 자리 표시: 수상작 목록 페이지가 아직 없어요 */
-const ALL_WINNER_APPS_URL = '#'
 const MAX_CONTENT_WIDTH = 1120
 /** 휴대폰 16px, 태블릿 이상 24px 좌우 여백 */
 const PAGE_INSET_MOBILE = 16
@@ -290,12 +288,6 @@ export function WinnerAppsCarousel({ apps }: { apps: WinnerApp[] }) {
             Swift Student Challenge 수상작
           </h2>
         </div>
-        <a
-          className="font-bold text-[#6AA6FF] text-sm hover:underline md:py-0.5 md:font-normal md:text-[17px]"
-          href={ALL_WINNER_APPS_URL}
-        >
-          수상작 모두 보기 ›
-        </a>
       </div>
       <div className="relative" ref={frameRef}>
         <div

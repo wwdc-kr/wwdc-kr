@@ -48,11 +48,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body className="flex min-h-screen flex-col font-sans">
         <SquircleNoScript />
         <RootProvider
-          search={{
-            options: {
-              type: 'static',
-            },
-          }}
+          // 검색 결과가 잘 맞지 않아서 검색 버튼과 단축키를 꺼 두었어요
+          search={{ enabled: false }}
+          // 기기 설정과 관계없이 다크 모드로 고정해요
+          theme={{ forcedTheme: 'dark', defaultTheme: 'dark' }}
         >
           {children}
         </RootProvider>

@@ -8,6 +8,10 @@ const CITIES = [
   ['포항', 36.02, 129.34],
   ['도쿄', 35.68, 139.69],
   ['싱가포르', 1.35, 103.82],
+  ['타이베이', 25.03, 121.57],
+  ['방콕', 13.76, 100.5],
+  ['쿠알라룸푸르', 3.14, 101.69],
+  ['탕그랑', -6.18, 106.63],
 ] as const
 
 const DEG = Math.PI / 180
@@ -29,6 +33,10 @@ const LINKS = [
   [0, 1],
   [0, 2],
   [0, 3],
+  [0, 4],
+  [0, 5],
+  [0, 6],
+  [0, 7],
 ] as const
 /** 호 하나에 동시에 달리는 광자 수 (같은 간격으로 뒤따라요) */
 const PHOTONS_PER_ARC = 2
@@ -326,6 +334,11 @@ export function Globe({ active, className }: { active: boolean; className?: stri
   }, [active])
 
   return (
-    <canvas aria-label="서울, 포항, 도쿄, 싱가포르가 빛나는 지구" className={className} ref={canvasRef} role="img" />
+    <canvas
+      aria-label={`${CITIES.map(([name]) => name).join(', ')}가 빛나는 지구`}
+      className={className}
+      ref={canvasRef}
+      role="img"
+    />
   )
 }

@@ -8,7 +8,7 @@ export const baseOptions: BaseLayoutProps = {
         {/* 흰색 로고를 마스크로 써서 글자색을 따라가요 */}
         <span
           aria-hidden="true"
-          className="inline-block size-6 bg-current [mask:url(/logo-swift-white.svg)_center/contain_no-repeat]"
+          className="inline-block size-6 flex-none bg-current [mask:url(/logo-swift-white.svg)_center/contain_no-repeat]"
         />
         Community for Swift Students
       </span>
@@ -21,7 +21,7 @@ export const baseOptions: BaseLayoutProps = {
     { type: 'main', text: <span className="whitespace-nowrap">소개</span>, url: '/ssc-guide', active: 'url' },
     {
       type: 'main',
-      text: <span className="whitespace-nowrap">워크숍 프로그램</span>,
+      text: <span className="whitespace-nowrap">워크숍</span>,
       url: '/workshop',
       active: 'nested-url',
     },

@@ -17,10 +17,10 @@ const OG_IMAGE = {
 export const metadata: Metadata = {
   // 링크 미리보기(메신저·SNS)가 이미지를 찾을 수 있게 절대 주소의 기준을 정해요. 없으면 localhost 로 나가요
   metadataBase: new URL(SITE_URL),
-  title: '🇰🇷 Community for Swift Students & WWDC Winners Korea',
+  title: 'Community for Swift Students & WWDC Winners Korea',
   description: 'Apple WWDC Scholarship 수상자들이 모여 Swift를 공부하는 학생들을 위한 커뮤니티를 만들어가고 있습니다.',
   openGraph: {
-    title: '🇰🇷 Community for Swift Students',
+    title: 'Community for Swift Students',
     description:
       'Apple WWDC Scholarship 수상자들이 모여 Swift를 공부하는 학생들을 위한 커뮤니티를 만들어가고 있습니다.',
     type: 'website',

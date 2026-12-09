@@ -8,7 +8,7 @@ export const baseOptions: BaseLayoutProps = {
         {/* 흰색 로고를 마스크로 써서 글자색을 따라가요 */}
         <span
           aria-hidden="true"
-          className="inline-block size-6 bg-current [mask:url(/logo-swift-white.svg)_center/contain_no-repeat]"
+          className="inline-block size-6 flex-none bg-current [mask:url(/logo-swift-white.svg)_center/contain_no-repeat]"
         />
         Community for Swift Students
       </span>
@@ -16,11 +16,28 @@ export const baseOptions: BaseLayoutProps = {
   },
   // 사이트를 다크 모드로 고정해서 전환 버튼은 숨겨요
   themeSwitch: { enabled: false },
+  // 창 폭이 좁을 때 메뉴 글자가 두 줄로 꺾이지 않게 해요
   links: [
-    { type: 'main', text: '소개', url: '/ssc-guide', active: 'url' },
-    { type: 'main', text: '행사', url: '/events', active: 'nested-url' },
-    { type: 'main', text: 'Swift Students Cafe', url: '/#cafe', active: 'none' },
-    { type: 'main', text: '수상작', url: '/#winner-apps-heading', active: 'none' },
+    { type: 'main', text: <span className="whitespace-nowrap">소개</span>, url: '/ssc-guide', active: 'url' },
+    {
+      type: 'main',
+      text: <span className="whitespace-nowrap">워크숍</span>,
+      url: '/workshop',
+      active: 'nested-url',
+    },
+    { type: 'main', text: <span className="whitespace-nowrap">행사</span>, url: '/events', active: 'nested-url' },
+    {
+      type: 'main',
+      text: <span className="whitespace-nowrap">Swift Students Cafe</span>,
+      url: '/#cafe',
+      active: 'none',
+    },
+    {
+      type: 'main',
+      text: <span className="whitespace-nowrap">수상작</span>,
+      url: '/#winner-apps-heading',
+      active: 'none',
+    },
     {
       type: 'custom',
       secondary: true,

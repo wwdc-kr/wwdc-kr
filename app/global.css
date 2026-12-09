@@ -236,3 +236,27 @@ html {
     transition: none;
   }
 }
+
+/* Focus & Shot 마크의 가운데 점: 0.25초에 1.4배까지 커졌다가 0.3초에 제자리로 */
+@keyframes focus-mark-dot {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*
+ * 상단 메뉴: 화면이 좁으면 왼쪽 커뮤니티 이름이 세 줄로 꺾여 헤더를 벗어나요
+ * 메뉴 글자 줄은 640px 아래에서만 숨겨져서, 그 위 좁은 폭에서는 이름이 밀려요
+ * 여유를 두고 680px 아래에서는 메뉴 글자를 숨겨 이름이 두 줄을 넘지 않게 해요. 숨긴 메뉴는 오른쪽 펼치기 버튼 안에 그대로 있어요
+ */
+@media (max-width: 679.98px) {
+  #nd-nav nav > ul[class~="max-sm:hidden"] {
+    display: none;
+  }
+}

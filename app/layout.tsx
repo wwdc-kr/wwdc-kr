@@ -32,6 +32,16 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [OG_IMAGE],
   },
+  // 탭 아이콘이에요. SVG 는 밝기에 따라 색이 바뀌고, SVG 를 못 쓰는 브라우저는 PNG 를 써요
+  // SVG 파일이 커서 app/icon.svg 로 두면 Turbopack 빌드가 멈춰서, 아이콘을 public/ 에 두고 여기서 걸어요
+  // favicon.ico 는 app/ 파일 규칙으로 함께 나가요
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
+  },
 }
 
 export default function Layout({ children }: { children: ReactNode }) {

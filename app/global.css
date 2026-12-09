@@ -236,3 +236,16 @@ html {
     transition: none;
   }
 }
+
+/* Focus & Shot 마크의 가운데 점: 0.25초에 1.4배까지 커졌다가 0.3초에 제자리로 */
+@keyframes focus-mark-dot {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

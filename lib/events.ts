@@ -27,6 +27,8 @@ export interface CommunityEvent {
   urlLabel?: string
   /** Luma 행사 ID(evt-…). 있으면 홈 행사 카드 버튼이 Luma 등록 창을 띄워요 */
   lumaEventId?: string
+  /** 참가 등록(티켓)이 열리는 때. ISO 8601, 시간대 포함. 그 전에는 등록 버튼 대신 남은 시간을 보여 줘요 */
+  registrationOpensAt?: string
   thumbnail?: string
 }
 
@@ -44,6 +46,7 @@ export const EVENTS: CommunityEvent[] = [
     url: 'https://luma.com/x6bcwwof',
     urlLabel: '참가 신청하기',
     lumaEventId: 'evt-yA8CQ77MLM8sQGb',
+    registrationOpensAt: '2026-12-18T10:00:00+09:00',
     thumbnail: '/event-thumbnails/2027-01-04-asia-student-app-challenge-seoul.webp',
   },
   {

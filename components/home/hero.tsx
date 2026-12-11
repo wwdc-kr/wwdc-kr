@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
 import { Fragment, useEffect, useState } from 'react'
+import { formatTicketCountdown, formatTicketOpening, useTicketCountdown } from '@/components/events/ticket-countdown'
 import { type ButtonColors, COMMUNITY_BUTTON } from '@/lib/event-colors-shared'
 import { type CommunityEvent, formatEventDate, splitEvents, todayInSeoul } from '@/lib/events'
 import { DISCORD_URL, INSTAGRAM_URL } from '@/lib/links'
@@ -84,6 +85,45 @@ function LumaCheckoutButton({ colors, eventId }: { colors: ButtonColors; eventId
   )
 }
 
+/** 티켓 오픈 전에는 등록 버튼 자리에 남은 시간을 보여 줘요. 누를 수 없어요 */
+function TicketCountdown({
+  colors,
+  opensAt,
+  remaining,
+}: {
+  colors: ButtonColors
+  opensAt: string
+  remaining: number | null
+}) {
+  return (
+    <p
+      aria-live="off"
+      className="flex h-[52px] items-center justify-center rounded-xl font-bold text-base tabular-nums opacity-80"
+      style={{ background: colors.background, color: colors.text }}
+    >
+      {remaining === null ? formatTicketOpening(opensAt) : formatTicketCountdown(remaining)}
+    </p>
+  )
+}
+
+function EventAction({ event, colors }: { event: CommunityEvent; colors: ButtonColors }) {
+  const remaining = useTicketCountdown(event.registrationOpensAt)
+  if (event.registrationOpensAt && remaining !== 0) {
+    return <TicketCountdown colors={colors} opensAt={event.registrationOpensAt} remaining={remaining} />
+  }
+  if (event.lumaEventId) {
+    return <LumaCheckoutButton colors={colors} eventId={event.lumaEventId} />
+  }
+  if (event.url) {
+    return (
+      <PrimaryButton colors={colors} href={event.url}>
+        이벤트 자세히 보기
+      </PrimaryButton>
+    )
+  }
+  return null
+}
+
 function Detail({ label, children }: { label: string; children: string }) {
   return (
     <div className="flex gap-3 text-sm leading-5">
@@ -122,15 +162,7 @@ function EventCard({
         <Detail label="일정">{formatEventDate(event)}</Detail>
         <Detail label="장소">{event.place}</Detail>
       </dl>
-      {event.lumaEventId ? (
-        <LumaCheckoutButton colors={colors} eventId={event.lumaEventId} />
-      ) : (
-        event.url && (
-          <PrimaryButton colors={colors} href={event.url}>
-            이벤트 자세히 보기
-          </PrimaryButton>
-        )
-      )}
+      <EventAction colors={colors} event={event} />
     </div>
   )
 }

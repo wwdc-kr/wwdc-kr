@@ -4,6 +4,7 @@ import { CalendarDays, MapPin, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { formatTicketCountdown, formatTicketOpening, useTicketCountdown } from '@/components/events/ticket-countdown'
 import { useImageGradient } from '@/components/events/use-image-gradient'
 import { type CommunityEvent, formatEventDate, hostFullName, hostsLabel } from '@/lib/events'
 
@@ -131,6 +132,32 @@ function useExpandedHeight() {
  * 평소에는 썸네일에서 뽑은 그라데이션 위에 핵심 정보가 보여요. 썸네일이 없으면 랜딩페이지와 같은 주황 그라데이션
  * 펼치면 검은 배경으로 바뀌며 썸네일과 상세 내용이 나타나요. 아래 내용은 펼친 만큼 밀려 내려가요
  */
+/** 행사 링크 버튼. 티켓 오픈 전에는 누를 수 없고 남은 시간을 보여 줘요 */
+function EventLink({ event, tabIndex }: { event: CommunityEvent; tabIndex: number }) {
+  const remaining = useTicketCountdown(event.registrationOpensAt)
+  if (!event.url) {
+    return null
+  }
+  if (event.registrationOpensAt && remaining !== 0) {
+    return (
+      <p className="inline-flex items-center rounded-full bg-white/85 px-4 py-2 font-semibold text-black text-sm tabular-nums">
+        {remaining === null ? formatTicketOpening(event.registrationOpensAt) : formatTicketCountdown(remaining)}
+      </p>
+    )
+  }
+  return (
+    <a
+      className="inline-flex items-center rounded-full bg-white px-4 py-2 font-semibold text-black text-sm transition-colors hover:bg-white/85"
+      href={event.url}
+      rel="noopener noreferrer"
+      tabIndex={tabIndex}
+      target="_blank"
+    >
+      {event.urlLabel ?? '행사 자세히 보기'}
+    </a>
+  )
+}
+
 export function EventWidget({ event }: { event: CommunityEvent }) {
   const { frameRef, expanded } = useExpandable()
   const { widgetRef, expandedRef } = useExpandedHeight()
@@ -202,17 +229,7 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
                 </p>
               ) : null}
               <div className="flex flex-wrap gap-2">
-                {event.url ? (
-                  <a
-                    className="inline-flex items-center rounded-full bg-white px-4 py-2 font-semibold text-black text-sm transition-colors hover:bg-white/85"
-                    href={event.url}
-                    rel="noopener noreferrer"
-                    tabIndex={expanded ? 0 : -1}
-                    target="_blank"
-                  >
-                    {event.urlLabel ?? '행사 자세히 보기'}
-                  </a>
-                ) : null}
+                <EventLink event={event} tabIndex={expanded ? 0 : -1} />
                 <CodeOfConductButton tabIndex={expanded ? 0 : -1} />
               </div>
             </div>

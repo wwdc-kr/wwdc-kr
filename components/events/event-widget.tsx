@@ -97,12 +97,43 @@ function useExpandable() {
 }
 
 /**
+ * 펼친 내용이 정해 둔 높이(휴대폰 640px, md 이상 520px)보다 길면 그만큼 더 펼쳐요
+ * 펼친 내용의 본래 높이를 재서 --expanded-height 로 넘기고, CSS 가 정해 둔 높이와 둘 중 큰 쪽을 써요
+ * 펼친 내용은 상자에 꽉 맞춰(inset-0) 있어서, 잴 때만 아래쪽 고정을 풀어 안 여백까지 포함한 본래 높이를 재요. 같은 순간에 되돌려 화면에는 보이지 않아요
+ */
+function useExpandedHeight() {
+  const widgetRef = useRef<HTMLElement>(null)
+  const expandedRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const widget = widgetRef.current
+    const content = expandedRef.current
+    if (!(widget && content)) {
+      return
+    }
+    const measure = () => {
+      content.style.bottom = 'auto'
+      const height = content.offsetHeight
+      content.style.bottom = ''
+      widget.style.setProperty('--expanded-height', `${height}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(widget)
+    return () => observer.disconnect()
+  }, [])
+
+  return { widgetRef, expandedRef }
+}
+
+/**
  * 예정된 이벤트 위젯
  * 평소에는 썸네일에서 뽑은 그라데이션 위에 핵심 정보가 보여요. 썸네일이 없으면 랜딩페이지와 같은 주황 그라데이션
  * 펼치면 검은 배경으로 바뀌며 썸네일과 상세 내용이 나타나요. 아래 내용은 펼친 만큼 밀려 내려가요
  */
 export function EventWidget({ event }: { event: CommunityEvent }) {
   const { frameRef, expanded } = useExpandable()
+  const { widgetRef, expandedRef } = useExpandedHeight()
   const gradient = useImageGradient(event.thumbnail)
   const date = event.time ? `${formatEventDate(event)} · ${event.time}` : formatEventDate(event)
   const place = event.placeUrl ? (
@@ -118,6 +149,7 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
       <article
         className="event-widget relative overflow-hidden rounded-[32px] text-white shadow-xl"
         data-expanded={expanded}
+        ref={widgetRef}
       >
         {/* 평소 배경: 기본 주황 위로 썸네일 그라데이션이 스르륵 덮여요 */}
         <span aria-hidden="true" className="absolute inset-0" style={{ background: DEFAULT_GRADIENT }} />
@@ -153,9 +185,10 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
         <div
           aria-hidden={!expanded}
           className="event-expanded absolute inset-0 flex flex-col gap-6 p-6 md:flex-row md:items-stretch"
+          ref={expandedRef}
         >
-          <div className="flex min-w-0 flex-1 flex-col justify-between gap-5">
-            <CommunityLogo className="size-12" />
+          {/* 펼친 상태에는 로고를 두지 않아요. 행사 썸네일에 커뮤니티 로고가 들어가요. md 이상에서는 글 묶음을 세로 가운데에 둬요 */}
+          <div className="flex min-w-0 flex-1 flex-col md:justify-center">
             <div className="space-y-4">
               <h3 className="break-keep font-bold text-2xl leading-tight">{event.title}</h3>
               <div className="space-y-2 text-white/85">
@@ -164,7 +197,7 @@ export function EventWidget({ event }: { event: CommunityEvent }) {
                 <MetaRow icon={<Users className="size-4" />}>{event.hosts.map(hostFullName).join(', ')}</MetaRow>
               </div>
               {(event.description ?? event.summary) ? (
-                <p className="line-clamp-6 whitespace-pre-line break-keep text-sm text-white/75 leading-relaxed">
+                <p className="whitespace-pre-line break-keep text-sm text-white/75 leading-relaxed">
                   {event.description ?? event.summary}
                 </p>
               ) : null}

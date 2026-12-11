@@ -189,14 +189,15 @@ html {
     box-shadow 0.6s ease;
 }
 .event-widget[data-expanded="true"] {
-  height: 640px;
+  /* 펼친 내용이 더 길면 그 높이(--expanded-height, event-widget.tsx 에서 잼)까지 펼쳐요 */
+  height: max(640px, var(--expanded-height, 0px));
 }
 @media (min-width: 768px) {
   .event-widget {
     height: 256px;
   }
   .event-widget[data-expanded="true"] {
-    height: 520px;
+    height: max(520px, var(--expanded-height, 0px));
   }
 }
 .event-gradient {

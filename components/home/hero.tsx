@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import Script from 'next/script'
 import { Fragment, useEffect, useState } from 'react'
 import { type ButtonColors, COMMUNITY_BUTTON } from '@/lib/event-colors-shared'
 import { type CommunityEvent, formatEventDate, splitEvents, todayInSeoul } from '@/lib/events'
@@ -51,6 +52,38 @@ function PrimaryButton({ colors, href, children }: { colors: ButtonColors; href:
   )
 }
 
+/** Luma 스크립트가 window.luma.initCheckout 으로 버튼 찾기를 다시 할 수 있게 열어 둬요 */
+type LumaWindow = Window & { luma?: { initCheckout?: () => void } }
+
+/**
+ * Luma 등록 버튼. Luma 스크립트가 data-luma-action 이 붙은 링크를 찾아 누르면 등록 창을 띄워요
+ * Luma 기본 모양을 입히는 luma-checkout--button 클래스는 붙이지 않아 PrimaryButton 모양 그대로예요
+ * 스크립트가 안 뜨면 그냥 링크라 Luma 행사 페이지가 새 탭으로 열려요
+ */
+function LumaCheckoutButton({ colors, eventId }: { colors: ButtonColors; eventId: string }) {
+  // Luma 스크립트는 처음 뜰 때만 버튼을 찾아요. 사이트 안에서 다른 페이지를 다녀오면 새로 그린 버튼을 다시 찾게 해요
+  useEffect(() => {
+    ;(window as LumaWindow).luma?.initCheckout?.()
+  }, [])
+
+  return (
+    <>
+      <a
+        className="flex h-[52px] items-center justify-center rounded-xl font-bold text-base transition-[filter] hover:brightness-110"
+        data-luma-action="checkout"
+        data-luma-event-id={eventId}
+        href={`https://luma.com/event/${eventId}`}
+        rel="noopener noreferrer"
+        style={{ background: colors.background, color: colors.text }}
+        target="_blank"
+      >
+        이벤트 등록
+      </a>
+      <Script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" strategy="lazyOnload" />
+    </>
+  )
+}
+
 function Detail({ label, children }: { label: string; children: string }) {
   return (
     <div className="flex gap-3 text-sm leading-5">
@@ -89,10 +122,14 @@ function EventCard({
         <Detail label="일정">{formatEventDate(event)}</Detail>
         <Detail label="장소">{event.place}</Detail>
       </dl>
-      {event.url && (
-        <PrimaryButton colors={colors} href={event.url}>
-          이벤트 자세히 보기
-        </PrimaryButton>
+      {event.lumaEventId ? (
+        <LumaCheckoutButton colors={colors} eventId={event.lumaEventId} />
+      ) : (
+        event.url && (
+          <PrimaryButton colors={colors} href={event.url}>
+            이벤트 자세히 보기
+          </PrimaryButton>
+        )
       )}
     </div>
   )

@@ -25,10 +25,27 @@ export interface CommunityEvent {
   url?: string
   /** url 버튼 문구. 기본은 '행사 자세히 보기' */
   urlLabel?: string
+  /** Luma 행사 ID(evt-…). 있으면 홈 행사 카드 버튼이 Luma 등록 창을 띄워요 */
+  lumaEventId?: string
   thumbnail?: string
 }
 
 export const EVENTS: CommunityEvent[] = [
+  {
+    title: 'Asia Student App Challenge 서울 Kickoff',
+    date: '2027-01-04',
+    time: '13:00 – 17:00',
+    hosts: ['CSS'],
+    place: '서울 아셈타워',
+    placeUrl: 'https://maps.apple/p/C~QajqsRtxJEZh',
+    summary: '사전 신청 12월 18일 – 27일 · 45명 내외 선발',
+    description:
+      'Asia Student App Challenge는 서울, 도쿄, 싱가포르, 타이베이, 쿠알라룸푸르 등 도시별 Swift Student Challenge 수상자들이 학생 개발자에게 인사이트를 나누는 이벤트 시리즈 Swift Students Cafe에서 여는 앱 개발 챌린지입니다. 챌린지에 참가해 장원(카테고리별 우수자)이 되어 보세요\n\n사전 신청제로 45명 내외를 선발합니다. 신청 기간은 2026년 12월 18일부터 27일까지입니다',
+    url: 'https://luma.com/x6bcwwof',
+    urlLabel: '참가 신청하기',
+    lumaEventId: 'evt-yA8CQ77MLM8sQGb',
+    thumbnail: '/event-thumbnails/2027-01-04-asia-student-app-challenge-seoul.webp',
+  },
   {
     title: 'Swift Students Cafe: Iterate on Your Idea (포항🇰🇷)',
     date: '2026-06-17',

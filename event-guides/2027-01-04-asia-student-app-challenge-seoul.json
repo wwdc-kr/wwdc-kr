@@ -1,0 +1,83 @@
+{
+  "$comment": "참가자 안내 페이지 1개 = 이 파일 1개. 비워 둘 값은 null 또는 빈 배열. 쓰는 법은 README.md",
+  "slug": "asac-seoul-k7f3q9",
+  "event": "2027-01-04-asia-student-app-challenge-seoul",
+  "title": "Asia Student App Challenge 서울 Kickoff",
+  "date": "2027-01-04",
+  "time": "13:00 – 17:00",
+  "banner": "banner.webp",
+  "accent": "#79BBD2",
+  "checkin": {
+    "time": "12:40 – 12:55",
+    "note": "신분증을 꼭 지참해 주세요"
+  },
+  "place": {
+    "name": "서울 아셈타워",
+    "detail": "1층 스타벅스 앞",
+    "maps": {
+      "apple": "https://maps.apple/p/C~QajqsRtxJEZh",
+      "naver": null,
+      "google": null
+    },
+    "transit": [
+      { "line": "9", "text": "봉은사역 7번 출구에서 걸어서 이동" },
+      {
+        "line": "2",
+        "text": "삼성역에서 내려 코엑스 건물을 따라 북쪽으로 약 7분"
+      }
+    ],
+    "note": "건물 출입이 어려우면 인스타그램 DM으로 문의해 주세요"
+  },
+  "codeOfConduct": "/events/guidelines/code-of-conduct",
+  "contact": {
+    "instagram": "wwdc_scholars_kr",
+    "note": "질의응답은 인스타그램 DM으로 받습니다. 행사 당일 공지도 인스타그램에 올립니다",
+    "hashtags": ["swiftstudentscafe", "appchallenge"]
+  },
+  "rules": [
+    {
+      "title": "신분증 지참",
+      "body": "체크인 때 신분증으로 본인을 확인합니다"
+    },
+    {
+      "title": "시간 엄수",
+      "body": "체크인 시간 안에 도착해 주세요. 늦게 오시면 입장이 어려울 수 있습니다"
+    },
+    {
+      "title": "촬영 제한",
+      "body": "행사장 안에서는 허락 없는 사진 촬영과 녹화가 금지됩니다. 세션에 따라 촬영이 가능한 시간을 안내합니다"
+    }
+  ],
+  "program": [
+    {
+      "time": "12:40 – 12:55",
+      "title": "체크인",
+      "body": "신분증 확인 후 입장합니다"
+    },
+    {
+      "time": "13:00 – 13:30",
+      "part": "PART 1",
+      "title": "Keynotes",
+      "sessions": []
+    },
+    {
+      "time": "13:30 – 14:15",
+      "part": "PART 2",
+      "title": "Workshop: Ideation",
+      "sessions": []
+    },
+    {
+      "time": "14:30 – 16:20",
+      "part": "PART 3",
+      "title": "Workshop: Tech & Design",
+      "sessions": []
+    },
+    {
+      "time": "16:20 – 16:50",
+      "part": "PART 4",
+      "title": "Mixer",
+      "sessions": []
+    },
+    { "time": "16:50 – 17:00", "title": "퇴실" }
+  ]
+}

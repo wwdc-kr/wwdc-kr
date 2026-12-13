@@ -1,0 +1,294 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import type { CSSProperties, ReactNode } from 'react'
+import { durationMinutes, type EventGuide, type GuideProgramItem, getGuide, getGuideSlugs } from '@/lib/event-guides'
+import { formatEventDate } from '@/lib/events'
+
+/** 링크를 아는 사람만 여는 참가자 안내. 메뉴·홈·행사 페이지·검색·사이트맵 어디에도 연결하지 않아요 */
+
+/** event-guides 폴더에 없는 주소는 404 */
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getGuideSlugs().map((slug) => ({ slug }))
+}
+
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const guide = await getGuide((await params).slug)
+  return {
+    title: guide ? `참가자 안내 · ${guide.title}` : '참가자 안내',
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  }
+}
+
+const MAP_NAMES = { apple: 'Apple 지도', naver: '네이버 지도', google: 'Google 지도' } as const
+const CARD = 'flex flex-col gap-2 rounded-[18px] bg-[#191919] p-6'
+const LABEL = 'font-semibold text-[13px] text-fd-muted-foreground'
+const VALUE = 'font-bold text-lg leading-[26px]'
+const SUB = 'text-fd-muted-foreground text-sm leading-[21px]'
+const H2 = 'mb-4 font-bold text-xl leading-7'
+const BUTTON = 'inline-flex h-10 items-center rounded-xl px-4 font-bold text-sm transition-colors'
+const BUTTON_PLAIN = `${BUTTON} bg-white/10 hover:bg-white/16`
+
+function InfoCard({
+  label,
+  value,
+  sub,
+  children,
+}: {
+  label: string
+  value?: string | null
+  sub?: string | null
+  children?: ReactNode
+}) {
+  return (
+    <div className={CARD}>
+      <span className={LABEL}>{label}</span>
+      {value ? <span className={VALUE}>{value}</span> : null}
+      {sub ? <span className={SUB}>{sub}</span> : null}
+      {children}
+    </div>
+  )
+}
+
+function KeyFacts({ guide }: { guide: EventGuide }) {
+  const cards = [
+    <InfoCard key="date" label="일시" sub={guide.time} value={formatEventDate({ date: guide.date })} />,
+    guide.checkin ? (
+      <InfoCard key="checkin" label="체크인" sub={guide.checkin.note} value={guide.checkin.time} />
+    ) : null,
+    guide.place ? <InfoCard key="place" label="장소" sub={guide.place.detail} value={guide.place.name} /> : null,
+    guide.codeOfConduct ? (
+      <InfoCard key="coc" label="행동강령">
+        <div className="mt-auto flex pt-2">
+          <Link className={`${BUTTON} bg-white text-[#121212] hover:bg-white/85`} href={guide.codeOfConduct}>
+            행동강령 보기
+          </Link>
+        </div>
+      </InfoCard>
+    ) : null,
+  ].filter(Boolean)
+  const columns = cards.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'
+  return (
+    <section className="pt-10">
+      <div className={`grid grid-cols-1 gap-3 ${columns}`}>{cards}</div>
+    </section>
+  )
+}
+
+function Contact({ contact }: { contact: NonNullable<EventGuide['contact']> }) {
+  return (
+    <section className="pt-10">
+      <h2 className={H2}>문의</h2>
+      <div className={`${CARD} gap-1`}>
+        <span className={LABEL}>인스타그램 DM</span>
+        <a
+          className={`${VALUE} self-start text-[#6AA6FF] hover:underline`}
+          href={`https://instagram.com/${contact.instagram}`}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          @{contact.instagram}
+        </a>
+        {contact.note ? <span className={SUB}>{contact.note}</span> : null}
+        {contact.hashtags?.length ? (
+          <>
+            <span className={`${LABEL} mt-4`}>해시태그로 공유해요!</span>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {contact.hashtags.map((tag) => (
+                <span
+                  className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-semibold text-[13px] text-[var(--accent)]"
+                  key={tag}
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+function Directions({ place }: { place: NonNullable<EventGuide['place']> }) {
+  const maps = Object.entries(place.maps ?? {}).filter((entry): entry is [keyof typeof MAP_NAMES, string] =>
+    Boolean(entry[1])
+  )
+  const hasTransit = Boolean(place.transit?.length)
+  return (
+    <section className="pt-10">
+      <h2 className={H2}>오시는 길</h2>
+      <div className={`grid grid-cols-1 gap-3 ${hasTransit ? 'md:grid-cols-[1fr_2fr]' : ''}`}>
+        <InfoCard label="지도" sub={place.detail} value={place.name}>
+          {maps.length ? (
+            <div className="mt-auto flex flex-wrap gap-2 pt-2">
+              {maps.map(([key, url]) => (
+                <a className={BUTTON_PLAIN} href={url} key={key} rel="noopener noreferrer" target="_blank">
+                  {MAP_NAMES[key]}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </InfoCard>
+        {hasTransit ? (
+          <div className={CARD}>
+            <span className={LABEL}>대중교통</span>
+            <ol className="flex flex-col gap-3">
+              {place.transit?.map((step) => (
+                <li className="flex gap-3 text-[15px] leading-[23px]" key={`${step.line}-${step.text}`}>
+                  <span className="-mt-px flex size-6 flex-none items-center justify-center rounded-full bg-[var(--accent-soft)] font-bold text-[13px] text-[var(--accent)]">
+                    {step.line}
+                  </span>
+                  <span>{step.text}</span>
+                </li>
+              ))}
+            </ol>
+            {place.note ? <span className={`${SUB} mt-2`}>{place.note}</span> : null}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+function Rules({ rules }: { rules: NonNullable<EventGuide['rules']> }) {
+  return (
+    <div className="pt-8">
+      <h3 className={H2}>꼭 지켜주세요</h3>
+      <div className="grid grid-cols-1 gap-6 rounded-[32px] bg-[#0B0B0F] px-6 py-8 md:grid-cols-3 md:p-10">
+        {rules.map((rule) => (
+          <div className="flex flex-col gap-1.5" key={rule.title}>
+            <b className="text-base">{rule.title}</b>
+            <p className="text-fd-muted-foreground text-sm leading-[22px]">{rule.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ProgramDetail({ item }: { item: GuideProgramItem }) {
+  if (!item.part) {
+    return item.body ? <p className={SUB}>{item.body}</p> : null
+  }
+  if (!item.sessions?.length) {
+    return <p className="font-semibold text-fd-muted-foreground text-sm">세부 내용은 추후 안내합니다</p>
+  }
+  return item.sessions.map((session) => (
+    <div className="flex flex-col gap-0.5 pt-2" key={session.title}>
+      <b className="text-[15px]">{session.title}</b>
+      {session.body ? <p className={SUB}>{session.body}</p> : null}
+      {session.speakers?.length ? (
+        <span className="text-[13px] text-fd-muted-foreground">
+          {session.speakers.map((speaker, index) => (
+            <span key={speaker.name}>
+              {index > 0 ? ', ' : ''}
+              <span className="font-semibold text-[#EBEBEB]">{speaker.name}</span>
+              {speaker.award ? ` · ${speaker.award}` : ''}
+            </span>
+          ))}
+        </span>
+      ) : null}
+    </div>
+  ))
+}
+
+function Program({ program }: { program: GuideProgramItem[] }) {
+  return (
+    <div className="pt-8">
+      <h3 className={H2}>프로그램</h3>
+      <div className="overflow-hidden rounded-[18px] bg-[#191919]">
+        {program.map((item) => {
+          const minutes = durationMinutes(item.time)
+          return (
+            <div
+              className={`grid grid-cols-[110px_1fr] gap-4 border-white/10 border-t px-6 py-[18px] first:border-t-0 md:grid-cols-[160px_1fr] md:px-7 md:py-5 ${item.part ? '' : 'bg-white/[0.03]'}`}
+              key={`${item.time}-${item.title}`}
+            >
+              <div className="font-bold text-sm tabular-nums">
+                {item.time}
+                {minutes ? (
+                  <small className="block font-medium text-fd-muted-foreground text-xs">{minutes}분</small>
+                ) : null}
+              </div>
+              <div className="flex flex-col gap-1">
+                {item.part ? (
+                  <span className="font-bold text-[var(--accent)] text-xs tracking-[0.02em]">{item.part}</span>
+                ) : null}
+                <b className={`text-base ${item.part ? 'text-[var(--accent)]' : ''}`}>{item.title}</b>
+                <ProgramDetail item={item} />
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export default async function EventGuidePage({ params }: Props) {
+  const guide = await getGuide((await params).slug)
+  if (!guide) {
+    notFound()
+  }
+  const accentStyle = {
+    '--accent': guide.accent.color,
+    '--accent-soft': guide.accent.soft,
+    '--on-accent': guide.accent.on,
+  } as CSSProperties
+  const hasRules = Boolean(guide.rules?.length)
+  const hasProgram = Boolean(guide.program?.length)
+
+  return (
+    <main className="mx-auto w-full max-w-[1080px] break-keep px-5 pt-4 text-[#EBEBEB] md:px-10" style={accentStyle}>
+      {guide.banner ? (
+        <div className="relative aspect-[4/1] overflow-hidden rounded-[32px] bg-[#0B0B0F]">
+          <Image
+            alt=""
+            className="object-cover"
+            fill
+            priority
+            sizes="(min-width: 1080px) 1000px, 100vw"
+            src={guide.banner}
+          />
+        </div>
+      ) : null}
+
+      <div className="flex flex-col gap-3 pt-8 pb-2">
+        <span className="self-start rounded-full bg-[var(--accent)] px-2.5 py-[3px] font-bold text-[var(--on-accent)] text-xs">
+          참가 확정자 안내
+        </span>
+        <h1 className="font-bold text-[28px] leading-9 md:text-[40px] md:leading-[50px]">{guide.title}</h1>
+      </div>
+
+      <KeyFacts guide={guide} />
+      {guide.contact ? <Contact contact={guide.contact} /> : null}
+      {guide.place ? <Directions place={guide.place} /> : null}
+
+      {hasRules || hasProgram ? (
+        <section className="mt-16 border-white/10 border-t pt-14">
+          <h2 className="mb-2 font-bold text-[28px] leading-9 md:text-[36px] md:leading-[46px]">
+            For all students,
+            <br />
+            by Swift Student Challenge winners
+          </h2>
+          {guide.rules?.length ? <Rules rules={guide.rules} /> : null}
+          {guide.program?.length ? <Program program={guide.program} /> : null}
+        </section>
+      ) : null}
+
+      <footer className="pt-14 pb-12 text-[13px] text-fd-muted-foreground leading-5">
+        <b className="text-[#EBEBEB]">Community for Swift Students</b>
+        <br />
+        Swift Student Challenge 수상자들이 운영하는 학생 개발자 커뮤니티입니다
+      </footer>
+    </main>
+  )
+}

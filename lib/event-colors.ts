@@ -83,7 +83,8 @@ function hex(rgb: Rgb) {
   return `#${rgb.map((value) => value.toString(16).padStart(2, '0')).join('')}`.toUpperCase()
 }
 
-async function buttonColors(thumbnail: string): Promise<ButtonColors> {
+/** 썸네일에서 뽑은 대표색들. 많이 쓰였고, 선명하고, 밝은 색일수록 앞에 와요 */
+async function rankedSwatches(thumbnail: string) {
   const file = path.join(process.cwd(), 'public', thumbnail)
   const { data } = await sharp(file)
     .resize(SAMPLE_SIZE, SAMPLE_SIZE, { fit: 'cover' })
@@ -94,13 +95,16 @@ async function buttonColors(thumbnail: string): Promise<ButtonColors> {
   for (let i = 0; i < data.length; i += 3) {
     pixels.push([data[i], data[i + 1], data[i + 2]])
   }
-  // 많이 쓰였고, 선명하고, 밝은 색일수록 높은 점수
-  const ranked = medianCut(pixels)
+  return medianCut(pixels)
     .map((swatch) => {
       const { saturation, value } = saturationAndValue(swatch.rgb)
       return { ...swatch, saturation, value, score: swatch.count * (0.2 + saturation) * (0.2 + value) }
     })
     .sort((a, b) => b.score - a.score)
+}
+
+async function buttonColors(thumbnail: string): Promise<ButtonColors> {
+  const ranked = await rankedSwatches(thumbnail)
   const first = ranked[0]
   const second = ranked.find((swatch) => distance(swatch.rgb, first.rgb) > MIN_DISTANCE) ?? ranked[1] ?? first
 
@@ -129,4 +133,14 @@ export async function getEventButtonColors(): Promise<Record<string, ButtonColor
     })
   )
   return Object.fromEntries(entries)
+}
+
+/** 썸네일 대표색 1개 ('#658591'). 못 읽거나 색이 거의 없으면(회색·검정) null */
+export async function getThumbnailColor(thumbnail: string): Promise<string | null> {
+  try {
+    const [first] = await rankedSwatches(thumbnail)
+    return first && first.saturation >= MIN_SATURATION ? hex(first.rgb) : null
+  } catch {
+    return null
+  }
 }

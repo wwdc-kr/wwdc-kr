@@ -147,6 +147,8 @@ function Steps() {
   )
 }
 
+const APP_STORE_URL = 'https://apps.apple.com/app/id6843921022'
+
 function AppInfo() {
   return (
     <section aria-labelledby="app-heading" className={SECTION}>
@@ -171,6 +173,14 @@ function AppInfo() {
             <span className="font-bold text-[#EBEBEB]">iPhone, iPad, Mac</span>
             <span className="text-fd-muted-foreground">iOS·iPadOS·macOS 26 이상</span>
           </p>
+          <a
+            className="mt-3 inline-flex h-11 items-center rounded-xl bg-white px-5 font-bold text-[#121212] text-base transition-colors hover:bg-white/85"
+            href={APP_STORE_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            App Store에서 다운로드
+          </a>
           <Link
             className="mt-1 font-bold text-[#6AA6FF] text-sm leading-5 hover:underline"
             href="/workshop/focus-and-shot/privacy"

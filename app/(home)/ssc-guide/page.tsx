@@ -111,20 +111,13 @@ function Banner() {
       className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-4 pt-8 pb-12 md:gap-12 md:px-6 md:pt-12 md:pb-16"
     >
       <div className="flex flex-col gap-3">
-        <h1 className={HEADING} id="about-heading">
-          Community for <br className="md:hidden" />
-          Swift Students
+        <h1 className={`${HEADING} text-balance`} id="about-heading">
+          Community for Swift Students
         </h1>
-        <p className="flex flex-col text-base text-fd-muted-foreground leading-6 md:text-lg md:leading-7">
-          {/* 휴대폰에서는 문장마다 의미 단위로 한 번 더 나눠요 */}
-          <span>
-            Swift Student Challenge 수상자들이 <br className="md:hidden" />
-            운영하는 학생 개발자 커뮤니티입니다
-          </span>
-          <span>
-            행사를 열고 디스코드에서 <br className="md:hidden" />
-            스터디와 챌린지 소식을 나눕니다
-          </span>
+        {/* 문장마다 한 줄. 폭이 모자랄 때만 어절 단위로 꺾여요 */}
+        <p className="flex flex-col break-keep text-base text-fd-muted-foreground leading-6 md:text-lg md:leading-7">
+          <span className="text-balance">Swift Student Challenge 수상자들이 운영하는 학생 개발자 커뮤니티입니다</span>
+          <span className="text-balance">행사를 열고 디스코드에서 스터디와 챌린지 소식을 나눕니다</span>
         </p>
       </div>
       <section
@@ -134,15 +127,13 @@ function Banner() {
         <SwiftLogo className="size-10 md:size-12" />
         <div className="flex flex-col gap-3">
           <h2
-            className="font-black text-[36px] leading-[1.15] tracking-[-1px] md:text-[64px] md:leading-none md:tracking-[-2px]"
+            className="text-balance font-black text-[36px] leading-[1.15] tracking-[-1px] md:text-[64px] md:leading-none md:tracking-[-2px]"
             id="ssc-heading"
           >
-            Swift Student <br className="md:hidden" />
-            Challenge
+            Swift Student Challenge
           </h2>
-          <p className="text-base text-white/85 leading-6 md:text-lg md:leading-7">
-            Apple이 학생 개발자를 위해 <br className="md:hidden" />
-            매년 여는 챌린지
+          <p className="text-balance break-keep text-base text-white/85 leading-6 md:text-lg md:leading-7">
+            Apple이 학생 개발자를 위해 매년 여는 챌린지
           </p>
         </div>
         <dl className="flex flex-col gap-1 md:flex-row md:gap-7">

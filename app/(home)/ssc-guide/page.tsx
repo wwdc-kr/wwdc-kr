@@ -3,7 +3,7 @@ import { UpcomingEventCard } from '@/components/home/hero'
 import { ChannelCard, HEADING, HomeFooter, SECTION } from '@/components/home/home-sections'
 import { Schedule, type ScheduleItem } from '@/components/ssc-guide/schedule'
 import { getEventButtonColors } from '@/lib/event-colors'
-import { EVENTS, todayInSeoul } from '@/lib/events'
+import { todayInSeoul } from '@/lib/events'
 import { DISCORD_URL, INSTAGRAM_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
@@ -51,19 +51,14 @@ const REWARDS = [
   { label: '우수 수상자(Distinguished Winner)', value: '쿠퍼티노 Apple 초청(항공·숙박 포함)' },
 ] as const
 
-/** 행사 목록에 Asia Student App Challenge 가 있으면 그 링크로, 없으면 행사 페이지로 */
-function asiaChallengeUrl() {
-  return EVENTS.find((event) => event.title.startsWith('Asia Student App Challenge'))?.url ?? '/events'
-}
-
 function schedule(): ScheduleItem[] {
   return [
     {
       period: '12월',
       year: '2026',
-      title: 'Asia Student App Challenge',
-      description: 'CSS 행사',
-      link: { label: '자세히 보기 ›', href: asiaChallengeUrl() },
+      title: 'Swift Students Cafe',
+      description: '커뮤니티 이벤트 시리즈',
+      link: { label: '자세히 보기 ›', href: '/#cafe' },
       now: { from: '12-01', to: '12-31' },
     },
     {

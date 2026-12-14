@@ -54,18 +54,18 @@ const REWARDS = [
 function schedule(): ScheduleItem[] {
   return [
     {
-      period: '12월',
-      year: '2026',
-      title: 'Swift Students Cafe',
-      description: '커뮤니티 이벤트 시리즈',
-      link: { label: '자세히 보기 ›', href: '/#cafe' },
-      now: { from: '12-01', to: '12-31' },
-    },
-    {
       period: '12월–2월',
       year: '2026–2027',
       title: 'Apple 온라인 세션',
-      description: '12월 10일 · 1월 14일 · 2월 4일 · Apple 주최',
+      description: 'SSC 지원자들을 위한 Apple 제공',
+      now: { from: '12-01', to: '12-31' },
+    },
+    {
+      period: '1월–2월',
+      year: '2027',
+      title: 'Swift Students Cafe',
+      description: '커뮤니티 이벤트 시리즈',
+      link: { label: '자세히 보기 ›', href: '/#cafe' },
       now: { from: '01-01', to: '02-07' },
     },
     {
@@ -86,8 +86,8 @@ function schedule(): ScheduleItem[] {
     {
       period: '6월',
       year: '2027',
-      title: 'WWDC',
-      description: '수상자 발표 행사',
+      title: 'WWDC · 지역별 WWDC 워치파티',
+      description: 'Apple 연례 개발자 컨퍼런스',
       now: { from: '06-01', to: '06-30' },
     },
   ]

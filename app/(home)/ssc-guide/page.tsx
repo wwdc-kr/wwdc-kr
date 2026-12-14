@@ -3,7 +3,7 @@ import { UpcomingEventCard } from '@/components/home/hero'
 import { ChannelCard, HEADING, HomeFooter, SECTION } from '@/components/home/home-sections'
 import { Schedule, type ScheduleItem } from '@/components/ssc-guide/schedule'
 import { getEventButtonColors } from '@/lib/event-colors'
-import { EVENTS, todayInSeoul } from '@/lib/events'
+import { todayInSeoul } from '@/lib/events'
 import { DISCORD_URL, INSTAGRAM_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
@@ -51,26 +51,21 @@ const REWARDS = [
   { label: '우수 수상자(Distinguished Winner)', value: '쿠퍼티노 Apple 초청(항공·숙박 포함)' },
 ] as const
 
-/** 행사 목록에 Asia Student App Challenge 가 있으면 그 링크로, 없으면 행사 페이지로 */
-function asiaChallengeUrl() {
-  return EVENTS.find((event) => event.title.startsWith('Asia Student App Challenge'))?.url ?? '/events'
-}
-
 function schedule(): ScheduleItem[] {
   return [
-    {
-      period: '12월',
-      year: '2026',
-      title: 'Asia Student App Challenge',
-      description: 'CSS 행사',
-      link: { label: '자세히 보기 ›', href: asiaChallengeUrl() },
-      now: { from: '12-01', to: '12-31' },
-    },
     {
       period: '12월–2월',
       year: '2026–2027',
       title: 'Apple 온라인 세션',
-      description: '12월 10일 · 1월 14일 · 2월 4일 · Apple 주최',
+      description: 'SSC 지원자들을 위한 Apple 제공',
+      now: { from: '12-01', to: '12-31' },
+    },
+    {
+      period: '1월–2월',
+      year: '2027',
+      title: 'Swift Students Cafe',
+      description: '커뮤니티 이벤트 시리즈',
+      link: { label: '자세히 보기 ›', href: '/#cafe' },
       now: { from: '01-01', to: '02-07' },
     },
     {
@@ -91,8 +86,8 @@ function schedule(): ScheduleItem[] {
     {
       period: '6월',
       year: '2027',
-      title: 'WWDC',
-      description: '수상자 발표 행사',
+      title: 'WWDC · 지역별 WWDC 워치파티',
+      description: 'Apple 연례 개발자 컨퍼런스',
       now: { from: '06-01', to: '06-30' },
     },
   ]

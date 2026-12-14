@@ -48,7 +48,7 @@ const DATE_COLUMNS = ['receivedAt', 'firstReplyAt', 'reminderAt']
 
 const DEFAULT_SETTINGS = [
   ['opsLocal', 'wwdc.scholars.kr'],
-  ['subject', 'App Challenge 멘토링'],
+  ['subject', 'App Challenge Mentorship'],
   ['periodStart', '2027-01-05'],
   ['periodEnd', '2027-01-13'],
   ['noReplyHours', '48'],

@@ -78,7 +78,7 @@
 | 키 | 기본값 | 설명 |
 |---|---|---|
 | `opsLocal` | wwdc.scholars.kr | 운영진 주소의 @ 앞부분 |
-| `subject` | App Challenge 멘토링 | 신청 메일 제목. 이 제목으로 메일함을 검색해요 |
+| `subject` | App Challenge Mentorship | 신청 메일 제목. 이 제목으로 메일함을 검색해요. `mentors.json`의 `subject`와 같아야 해요 |
 | `periodStart` | 2027-01-05 | |
 | `periodEnd` | 2027-01-13 | 다음 날 KST 0시부터 모든 멘토가 마감돼요 |
 | `noReplyHours` | 48 | 이 시간 동안 멘토 답장이 없으면 `무응답` |

@@ -23,6 +23,10 @@ export interface GuideSpeaker {
 
 export interface GuideSession {
   title: string
+  /** 영문 제목. 제목 바로 아래 한 줄로 보여요 */
+  titleEn?: string | null
+  /** 세부 항목. 점 목록으로 제목 아래(발표자 위)에 보여요 */
+  items?: string[]
   body?: string | null
   speakers?: GuideSpeaker[]
 }

@@ -89,7 +89,7 @@ function Contact({ contact }: { contact: NonNullable<EventGuide['contact']> }) {
       <div className={`${CARD} gap-1`}>
         <span className={LABEL}>인스타그램 DM</span>
         <a
-          className={`${VALUE} self-start text-[#6AA6FF] hover:underline`}
+          className={`${VALUE} self-start text-[var(--accent)] hover:underline`}
           href={`https://instagram.com/${contact.instagram}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -181,20 +181,48 @@ function ProgramDetail({ item }: { item: GuideProgramItem }) {
   if (!item.sessions?.length) {
     return <p className="font-semibold text-fd-muted-foreground text-sm">세부 내용은 추후 안내합니다</p>
   }
+  // 세션이 여러 개면 세션 사이를 조금 더 띄워요
+  const gap = item.sessions.length > 1 ? 'pt-4' : 'pt-2'
   return item.sessions.map((session) => (
-    <div className="flex flex-col gap-0.5 pt-2" key={session.title}>
-      <b className="text-[15px]">{session.title}</b>
+    <div className={`flex flex-col gap-0.5 ${gap}`} key={session.title}>
+      {session.time ? (
+        <span className="font-semibold text-[12px] text-fd-muted-foreground tabular-nums leading-[18px]">
+          {session.time}
+        </span>
+      ) : null}
+      <b className="text-balance text-[15px]">{session.title}</b>
+      {session.titleEn ? (
+        <span className="text-balance font-normal text-[13px] text-fd-muted-foreground leading-5">
+          {session.titleEn}
+        </span>
+      ) : null}
       {session.body ? <p className={SUB}>{session.body}</p> : null}
+      {session.items?.length ? (
+        <ul className="mt-1.5 flex flex-col gap-1 text-[14px] text-fd-muted-foreground leading-[21px]">
+          {session.items.map((entry) => (
+            <li className="flex gap-2" key={entry}>
+              {/* 4px 점을 글자 첫 줄 가운데에 둬요. 꺾인 둘째 줄은 글자 시작선에 맞아요 */}
+              <span aria-hidden="true" className="mt-[8.5px] size-1 flex-none rounded-full bg-current" />
+              <span>{entry}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {session.speakers?.length ? (
-        <span className="text-[13px] text-fd-muted-foreground">
-          {session.speakers.map((speaker, index) => (
-            <span key={speaker.name}>
-              {index > 0 ? ', ' : ''}
+        // 발표자는 한 명당 한 줄, 왼쪽 세로선으로 묶어요
+        <ul className="mt-2 flex flex-col gap-1 border-white/15 border-l-2 pl-3 text-[13px] text-fd-muted-foreground leading-5">
+          {session.speakers.map((speaker) => (
+            <li key={speaker.name}>
               <span className="font-semibold text-[#EBEBEB]">{speaker.name}</span>
               {speaker.award ? ` · ${speaker.award}` : ''}
-            </span>
+            </li>
           ))}
-        </span>
+        </ul>
+      ) : null}
+      {!session.speakers?.length && session.speakersTbd ? (
+        <p className="mt-2 border-white/15 border-l-2 pl-3 text-[13px] text-fd-muted-foreground leading-5">
+          연사자 추후 공개
+        </p>
       ) : null}
     </div>
   ))
@@ -209,20 +237,25 @@ function Program({ program }: { program: GuideProgramItem[] }) {
           const minutes = durationMinutes(item.time)
           return (
             <div
-              className={`grid grid-cols-[110px_1fr] gap-4 border-white/10 border-t px-6 py-[18px] first:border-t-0 md:grid-cols-[160px_1fr] md:px-7 md:py-5 ${item.part ? '' : 'bg-white/[0.03]'}`}
+              // 휴대폰은 시간이 내용 위 한 줄, md 이상은 시간 | 내용 두 칸
+              className={`grid grid-cols-1 gap-2 border-white/10 border-t px-6 py-[18px] first:border-t-0 md:grid-cols-[160px_1fr] md:gap-4 md:px-7 md:py-5 ${item.part ? '' : 'bg-white/[0.03]'}`}
               key={`${item.time}-${item.title}`}
             >
-              <div className="font-bold text-sm tabular-nums">
+              <div className="flex items-baseline gap-2 font-bold text-sm tabular-nums md:block">
                 {item.time}
                 {minutes ? (
-                  <small className="block font-medium text-fd-muted-foreground text-xs">{minutes}분</small>
+                  <small className="font-medium text-fd-muted-foreground text-xs md:block">{minutes}분</small>
                 ) : null}
               </div>
               <div className="flex flex-col gap-1">
                 {item.part ? (
-                  <span className="font-bold text-[var(--accent)] text-xs tracking-[0.02em]">{item.part}</span>
-                ) : null}
-                <b className={`text-base ${item.part ? 'text-[var(--accent)]' : ''}`}>{item.title}</b>
+                  // "PART 1:"은 떨어지지 않게 묶고, 긴 제목은 그 뒤에서 꺾여요
+                  <b className="text-balance text-[var(--accent)] text-base">
+                    <span className="whitespace-nowrap">{item.part}:</span> {item.title}
+                  </b>
+                ) : (
+                  <b className="text-base">{item.title}</b>
+                )}
                 <ProgramDetail item={item} />
               </div>
             </div>

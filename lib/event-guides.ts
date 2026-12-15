@@ -22,9 +22,17 @@ export interface GuideSpeaker {
 }
 
 export interface GuideSession {
+  /** 세션 시간. 제목 바로 위 한 줄로 보여요 */
+  time?: string | null
   title: string
+  /** 영문 제목. 제목 바로 아래 한 줄로 보여요 */
+  titleEn?: string | null
+  /** 세부 항목. 점 목록으로 제목 아래(발표자 위)에 보여요 */
+  items?: string[]
   body?: string | null
   speakers?: GuideSpeaker[]
+  /** 발표자가 정해지지 않았으면 true. "연사자 추후 공개"로 보여요. speakers 가 있으면 speakers 가 우선이에요 */
+  speakersTbd?: boolean
 }
 
 export interface GuideProgramItem {

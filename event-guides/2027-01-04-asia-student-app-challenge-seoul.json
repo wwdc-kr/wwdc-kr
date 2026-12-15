@@ -20,7 +20,10 @@
       "google": null
     },
     "transit": [
-      { "line": "9", "text": "봉은사역 7번 출구에서 걸어서 이동" },
+      {
+        "line": "9",
+        "text": "봉은사역 7번 출구에서 걸어서 이동"
+      },
       {
         "line": "2",
         "text": "삼성역에서 내려 코엑스 건물을 따라 북쪽으로 약 7분"
@@ -58,26 +61,84 @@
       "time": "13:00 – 13:30",
       "part": "PART 1",
       "title": "Keynotes",
-      "sessions": []
+      "sessions": [
+        {
+          "title": "Asia Student App Challenge와 Swift Student Challenge",
+          "items": [
+            "행사 안내",
+            "Community for Swift Students 소개",
+            "Swift Student Challenge 소개",
+            "Asia Student App Challenge 소개"
+          ],
+          "speakers": [
+            {
+              "name": "이재성",
+              "award": "WWDC19, WWDC20 수상"
+            }
+          ]
+        }
+      ]
     },
     {
       "time": "13:30 – 14:15",
       "part": "PART 2",
-      "title": "Workshop: Ideation",
-      "sessions": []
+      "title": "Workshop for Ideation",
+      "sessions": [
+        {
+          "title": "Focus & Shot: 더 나은 작품을 위한 핵심 경험 찾기",
+          "titleEn": "Focus & Shot: Finding the core experience for better apps",
+          "speakers": [
+            {
+              "name": "이재성",
+              "award": "WWDC19, WWDC20 수상"
+            },
+            {
+              "name": "김시아",
+              "award": "WWDC26 수상"
+            }
+          ]
+        }
+      ]
     },
     {
-      "time": "14:30 – 16:20",
+      "time": "14:30 – 16:00",
       "part": "PART 3",
-      "title": "Workshop: Tech & Design",
-      "sessions": []
+      "title": "Workshop for Tech & Design",
+      "sessions": [
+        {
+          "time": "14:30 – 15:00",
+          "title": "디자인 기초 실습: Human Interface Guidelines",
+          "speakersTbd": true
+        },
+        {
+          "time": "15:00 – 15:20",
+          "title": "Xcode 기초",
+          "speakersTbd": true
+        },
+        {
+          "time": "15:30 – 16:00",
+          "title": "Tech Station",
+          "body": "앱 기능들에 필요한 Apple 기술을 탐구해 보세요",
+          "speakersTbd": true
+        }
+      ]
     },
     {
-      "time": "16:20 – 16:50",
+      "time": "16:00 – 16:50",
       "part": "PART 4",
       "title": "Mixer",
-      "sessions": []
+      "sessions": [
+        {
+          "title": "멘토링 안내"
+        },
+        {
+          "title": "클로징 및 단체 사진 촬영 & 네트워킹"
+        }
+      ]
     },
-    { "time": "16:50 – 17:00", "title": "퇴실" }
+    {
+      "time": "16:50 – 17:00",
+      "title": "퇴실"
+    }
   ]
 }

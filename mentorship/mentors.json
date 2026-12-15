@@ -1,0 +1,57 @@
+{
+  "guideEvent": "2027-01-04-asia-student-app-challenge-seoul",
+  "ops": "wwdc.scholars.kr@gmail.com",
+  "subject": "App Challenge Mentorship",
+  "period": {
+    "start": "2027-01-05",
+    "opensAt": "2027-01-05T10:00:00+09:00",
+    "end": "2027-01-13"
+  },
+  "statusApi": "https://script.google.com/macros/s/AKfycbxrLrQeCIcs1cVHoSoGM9LWvM4G7b53oO2JRQklajCV-GXKMbAk094EKkuVQEONvshfSA/exec",
+  "mentors": [
+    {
+      "id": "lee-seungjun",
+      "name": "이승준",
+      "fields": ["Ideation", "Tech"],
+      "award": "WWDC26 수상",
+      "photo": "/mentors/lee-seungjun.webp",
+      "tags": ["SwiftUI", "UIKit", "watchOS", "CoreMotion", "HealthKit"],
+      "pitch": "",
+      "notFor": "",
+      "status": "open"
+    },
+    {
+      "id": "lee-gaeun",
+      "name": "이가은",
+      "fields": ["Tech", "Design", "Ideation"],
+      "award": "WWDC22, WWDC23 수상",
+      "photo": "/mentors/lee-gaeun.webp",
+      "tags": ["SwiftUI", "AVFoundation"],
+      "pitch": "",
+      "notFor": "",
+      "status": "open"
+    },
+    {
+      "id": "kim-suwan",
+      "name": "김수완",
+      "fields": ["Tech"],
+      "award": "WWDC21 수상",
+      "photo": "/mentors/kim-suwan.webp",
+      "tags": ["SwiftUI", "UIKit", "ExternalDisplayScene"],
+      "pitch": "",
+      "notFor": "",
+      "status": "open"
+    },
+    {
+      "id": "choi-seoyeon",
+      "name": "최서연",
+      "fields": ["Tech", "Ideation"],
+      "award": "WWDC25 수상 (Distinguished Winner)",
+      "photo": "/mentors/choi-seoyeon.webp",
+      "tags": ["SwiftUI", "UIKit"],
+      "pitch": "참가자가 문제를 명확히 정의하고, 이를 Apple의 어떤 기술로 풀어갈 수 있을지 함께 고민해봐요",
+      "notFor": "",
+      "status": "open"
+    }
+  ]
+}

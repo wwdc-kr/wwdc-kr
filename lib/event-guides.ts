@@ -163,6 +163,16 @@ export async function getGuide(slug: string): Promise<EventGuide | null> {
   }
 }
 
+/** 행사 id 로 참가자 안내 페이지의 강조색을 찾아요. 다른 페이지가 같은 색을 쓸 때 써요 */
+export async function getGuideAccentByEvent(eventKey: string): Promise<EventGuide['accent'] | null> {
+  const found = readGuideFiles().find(({ id, data }) => (data.event ?? id) === eventKey)
+  if (!found) {
+    return null
+  }
+  const event = EVENTS.find((item) => eventId(item) === eventKey)
+  return await resolveAccent(found.data, event)
+}
+
 /** '13:30 – 14:15' → 45. 끝 시간이 없으면 null */
 export function durationMinutes(range: string): number | null {
   const [start, end] = range.split('–').map((part) => part.trim().split(':').map(Number))

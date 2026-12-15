@@ -1,8 +1,10 @@
 {
+  "guideEvent": "2027-01-04-asia-student-app-challenge-seoul",
   "ops": "wwdc.scholars.kr@gmail.com",
   "subject": "App Challenge Mentorship",
   "period": {
     "start": "2027-01-05",
+    "opensAt": "2027-01-05T10:00:00+09:00",
     "end": "2027-01-13"
   },
   "statusApi": "https://script.google.com/macros/s/AKfycbxrLrQeCIcs1cVHoSoGM9LWvM4G7b53oO2JRQklajCV-GXKMbAk094EKkuVQEONvshfSA/exec",

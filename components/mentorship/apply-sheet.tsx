@@ -98,7 +98,7 @@ export function ApplySheet({ mentorName, draft, onClose }: ApplySheetProps) {
                 <dt className="text-fd-muted-foreground">제목</dt>
                 <dd className="select-all font-semibold">{draft.subject}</dd>
               </dl>
-              <p className="text-[#FF9500] text-[13px] leading-5">
+              <p className="text-[13px] text-[var(--accent)] leading-5">
                 받는 사람 주소를 지우거나 바꾸면 신청이 멘토에게 가지 않습니다
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">

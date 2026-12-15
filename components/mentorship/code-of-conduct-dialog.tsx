@@ -109,11 +109,11 @@ export function CodeOfConductDialog({ open, agreed, onAgree, onClose }: CodeOfCo
         ) : (
           <div className="flex flex-col gap-3">
             <label
-              className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#0A84FF] ${checked ? 'bg-[#FF9500]/12' : 'bg-white/[0.05] hover:bg-white/8'}`}
+              className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#0A84FF] ${checked ? 'bg-[var(--accent-soft)]' : 'bg-white/[0.05] hover:bg-white/8'}`}
             >
               <input
                 checked={checked}
-                className="size-[22px] flex-none cursor-pointer accent-[#FF9500] outline-none"
+                className="size-[22px] flex-none cursor-pointer accent-[var(--accent)] outline-none"
                 onChange={(event) => setChecked(event.target.checked)}
                 type="checkbox"
               />

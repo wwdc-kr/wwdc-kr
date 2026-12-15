@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
+  isBeforeOpen,
   isPeriodOver,
   isValidMentorId,
-  kstTime,
   MENTOR_FIELDS,
   type Mentor,
   type MentorField,
@@ -20,22 +20,14 @@ import { CARD, FOCUS, H2 } from './styles'
 import { type LiveState, useLiveStatus } from './use-live-status'
 
 const ALL = '전체'
-const COPIED_MS = 2000
 const PERIOD_CHECK_MS = 60_000
 
-function StatusLine({ live, ended }: { live: LiveState; ended: boolean }) {
-  if (ended) {
-    return (
-      <p className="rounded-2xl bg-white/[0.05] px-4 py-3 font-semibold text-[15px] leading-[23px]">
-        이번 기간 멘토링 신청이 끝났습니다
-      </p>
-    )
-  }
-  if (live.kind !== 'ok') {
-    return null
-  }
-  const time = kstTime(live.data.updatedAt)
-  return time ? <p className="text-[13px] text-fd-muted-foreground leading-5">신청 현황 {time} 기준</p> : null
+function PeriodEndedNotice() {
+  return (
+    <p className="rounded-2xl bg-white/[0.05] px-4 py-3 font-semibold text-[15px] leading-[23px]">
+      이번 기간 멘토링 신청이 끝났습니다
+    </p>
+  )
 }
 
 function FieldFilter({
@@ -68,9 +60,12 @@ function FieldFilter({
   )
 }
 
-function seatFor(mentor: Mentor, live: LiveState, ended: boolean): SeatState {
+function seatFor(mentor: Mentor, live: LiveState, ended: boolean, beforeOpen: boolean): SeatState {
   if (ended) {
     return { status: 'full' }
+  }
+  if (beforeOpen) {
+    return { status: 'soon' }
   }
   const found = live.kind === 'ok' ? live.data.mentors.find((item) => item.id === mentor.id) : undefined
   return { status: (found ?? mentor).status === 'full' ? 'full' : 'open' }
@@ -91,16 +86,22 @@ function useHashMentor() {
   return id
 }
 
-/** 기간이 끝났는지. 정적 HTML 에서는 false, 열린 뒤 1분마다 다시 봐요 */
-function usePeriodOver(end: string) {
-  const [over, setOver] = useState(false)
+/**
+ * 신청 시작 전인지, 기간이 끝났는지. 페이지를 연 뒤 1분마다 다시 봐요
+ * 정적 HTML 에서는 시작 전으로 그려서, 시각을 확인하기 전에 신청 버튼이 켜지지 않게 해요
+ */
+function usePeriodPhase(opensAt: string, end: string) {
+  const [phase, setPhase] = useState({ beforeOpen: true, over: false })
   useEffect(() => {
-    const check = () => setOver(isPeriodOver(end, new Date()))
+    const check = () => {
+      const now = new Date()
+      setPhase({ beforeOpen: isBeforeOpen(opensAt, now), over: isPeriodOver(end, now) })
+    }
     check()
     const timer = setInterval(check, PERIOD_CHECK_MS)
     return () => clearInterval(timer)
-  }, [end])
-  return over
+  }, [opensAt, end])
+  return phase
 }
 
 /** 한쪽으로 쏠리지 않게 섞은 새 배열 */
@@ -130,10 +131,10 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
   const [conductOpen, setConductOpen] = useState(true)
   const [field, setField] = useState(ALL)
   const [sheetMentor, setSheetMentor] = useState<Mentor | null>(null)
-  const [copiedId, setCopiedId] = useState<string | null>(null)
   const live = useLiveStatus(config.statusApi)
   const hashId = useHashMentor()
-  const ended = usePeriodOver(config.period.end) || (live.kind === 'ok' && live.data.periodEnded)
+  const phase = usePeriodPhase(config.period.opensAt, config.period.end)
+  const ended = phase.over || (live.kind === 'ok' && live.data.periodEnded)
 
   const validMentors = useMemo(() => config.mentors.filter((mentor) => isValidMentorId(mentor.id)), [config.mentors])
   const mentors = useShuffledMentors(validMentors)
@@ -159,14 +160,6 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
     // 순서를 섞은 뒤에도 그 카드로 다시 가요
   }, [hashId, mentors])
 
-  useEffect(() => {
-    if (!copiedId) {
-      return
-    }
-    const timer = setTimeout(() => setCopiedId(null), COPIED_MS)
-    return () => clearTimeout(timer)
-  }, [copiedId])
-
   const apply = useCallback(
     (mentor: Mentor) => {
       window.location.href = mailtoUrl(mailDraft(config, mentor))
@@ -174,15 +167,6 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
     },
     [config]
   )
-
-  const copyLink = useCallback(async (mentor: Mentor) => {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/mentorship#${mentor.id}`)
-      setCopiedId(mentor.id)
-    } catch {
-      window.location.hash = mentor.id
-    }
-  }, [])
 
   const closeSheet = useCallback(() => setSheetMentor(null), [])
   const agree = useCallback(() => {
@@ -206,7 +190,7 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
             기간: {shortDate(config.period.start)} ~ {shortDate(config.period.end)}
           </p>
           <button
-            className={`-mx-2 min-h-11 rounded-lg px-2 font-semibold text-[#6AA6FF] text-[15px] hover:underline ${FOCUS}`}
+            className={`-mx-2 min-h-11 rounded-lg px-2 font-semibold text-[15px] text-[var(--accent)] hover:underline ${FOCUS}`}
             onClick={() => setConductOpen(true)}
             type="button"
           >
@@ -221,9 +205,9 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
         </h2>
         <div className="flex flex-col gap-4">
           {fields.length > 1 ? <FieldFilter fields={fields} onChange={setField} value={field} /> : null}
-          <StatusLine ended={ended} live={live} />
+          {ended ? <PeriodEndedNotice /> : null}
           {ended ? null : (
-            <p className="rounded-2xl bg-[#FF9500]/10 px-4 py-3 font-semibold text-[#FF9500] text-[15px] leading-[23px]">
+            <p className="rounded-2xl bg-[var(--accent-soft)] px-4 py-3 font-semibold text-[15px] text-[var(--accent)] leading-[23px]">
               멘토가 48시간 안에 답하지 않거나 다른 멘토를 추천하면, 그 멘토에게 다시 신청해도 됩니다
             </p>
           )}
@@ -232,13 +216,11 @@ export function MentorshipApp({ config }: { config: MentorshipConfig }) {
               {visible.map((mentor) => (
                 <MentorCard
                   agreed={agreed}
-                  copied={copiedId === mentor.id}
                   highlighted={mentor.id === hashId}
                   key={mentor.id}
                   mentor={mentor}
                   onApply={apply}
-                  onCopyLink={copyLink}
-                  seat={seatFor(mentor, live, ended)}
+                  seat={seatFor(mentor, live, ended, phase.beforeOpen)}
                 />
               ))}
             </ul>

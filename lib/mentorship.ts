@@ -24,9 +24,12 @@ export interface Mentor {
 }
 
 export interface MentorshipConfig {
+  /** 색을 맞출 참가자 안내 페이지의 행사 id (event-guides 파일 이름) */
+  guideEvent: string
   ops: string
   subject: string
-  period: { start: string; end: string }
+  /** opensAt: 신청을 받기 시작하는 시각 (ISO, KST). 그 전에는 신청 버튼이 꺼져 있어요 */
+  period: { start: string; opensAt: string; end: string }
   statusApi: string
   mentors: Mentor[]
 }
@@ -61,24 +64,16 @@ export function isPeriodOver(end: string, now: Date) {
   return now.getTime() >= periodEndsAt(end).getTime()
 }
 
+/** 신청 시작 전인지. 시각을 읽지 못하면 열린 것으로 봐요 */
+export function isBeforeOpen(opensAt: string, now: Date) {
+  const opens = Date.parse(opensAt)
+  return !Number.isNaN(opens) && now.getTime() < opens
+}
+
 /** '2027-01-05' → '1/5' */
 export function shortDate(date: string) {
   const [, month, day] = date.split('-').map(Number)
   return `${month}/${day}`
-}
-
-/** '2027-01-06T14:32:10+09:00' → '14:32' (KST) */
-export function kstTime(iso: string) {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) {
-    return null
-  }
-  return new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(date)
 }
 
 /** 신청 양식. 운영 스크립트가 '■ 이름:' 줄을 읽으니 형식을 바꾸면 Code.gs 의 parseMenteeName 도 함께 바꿔요 */

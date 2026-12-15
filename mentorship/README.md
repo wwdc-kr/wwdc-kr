@@ -18,7 +18,7 @@
 | `mentors[].photo` | 원형 프로필 사진 경로. `public/mentors/{id}.webp`에 정사각형(192×192)으로 넣고 `/mentors/{id}.webp`로 적어요. 없으면 이름 첫 글자를 보여 줘요 |
 | `mentors[].tags` | 세부 기술·주제 |
 | `mentors[].pitch` | "이런 고민이면 저한테 오세요" 한 문장. 없으면 빈 문자열 |
-| `mentors[].notFor` | 맞지 않는 질문 안내. 없으면 빈 문자열 |
+| `mentors[].notFor` | 소개 아래 흐린 글씨로 보이는 추가 안내 (맞지 않는 질문, 신청할 때 적어 주면 좋은 내용 등). 없으면 빈 문자열 |
 | `mentors[].status` | `open` / `full`. 웹 앱을 불러오지 못했을 때만 써요. 평소 마감은 운영진 시트 `상태 지정`으로 해요 |
 
 - 멘토별 받는 주소는 `ops`와 `id`로 만들어요: `wwdc.scholars.kr` + `kim-haneul` → `wwdc.scholars.kr+kim-haneul@gmail.com`

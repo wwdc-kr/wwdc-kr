@@ -1,5 +1,6 @@
 'use client'
 
+import { Quote } from 'lucide-react'
 import Image from 'next/image'
 import type { Mentor } from '@/lib/mentorship'
 import { BUTTON_PRIMARY } from './styles'
@@ -75,7 +76,16 @@ export function MentorCard({ mentor, seat, agreed, highlighted, onApply }: Mento
 
       {mentor.pitch || mentor.notFor ? (
         <div className="flex flex-col gap-1.5">
-          {mentor.pitch ? <p className="font-semibold text-base leading-6">{mentor.pitch}</p> : null}
+          {mentor.pitch ? (
+            <>
+              <Quote
+                aria-hidden="true"
+                className="size-5 rotate-180 fill-current text-[var(--accent)]"
+                strokeWidth={0}
+              />
+              <p className="font-semibold text-base leading-6">{mentor.pitch}</p>
+            </>
+          ) : null}
           {mentor.notFor ? <p className="text-fd-muted-foreground text-sm leading-[21px]">{mentor.notFor}</p> : null}
         </div>
       ) : null}

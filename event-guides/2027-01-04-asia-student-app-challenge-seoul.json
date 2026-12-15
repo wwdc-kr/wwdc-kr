@@ -108,12 +108,23 @@
         {
           "time": "14:30 – 15:00",
           "title": "디자인 기초 실습: Human Interface Guidelines",
-          "speakersTbd": true
+          "speakers": [
+            {
+              "name": "이가은",
+              "award": "WWDC22, WWDC23 수상"
+            }
+          ]
         },
         {
           "time": "15:00 – 15:20",
-          "title": "Xcode 기초",
-          "speakersTbd": true
+          "title": "Xcode 기초 실습",
+          "body": "The fundamentals in Xcode",
+          "speakers": [
+            {
+              "name": "이민재",
+              "award": "WWDC25 수상"
+            }
+          ]
         },
         {
           "time": "15:30 – 16:00",

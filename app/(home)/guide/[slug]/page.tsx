@@ -89,7 +89,7 @@ function Contact({ contact }: { contact: NonNullable<EventGuide['contact']> }) {
       <div className={`${CARD} gap-1`}>
         <span className={LABEL}>인스타그램 DM</span>
         <a
-          className={`${VALUE} self-start text-[#6AA6FF] hover:underline`}
+          className={`${VALUE} self-start text-[var(--accent)] hover:underline`}
           href={`https://instagram.com/${contact.instagram}`}
           rel="noopener noreferrer"
           target="_blank"
@@ -181,8 +181,15 @@ function ProgramDetail({ item }: { item: GuideProgramItem }) {
   if (!item.sessions?.length) {
     return <p className="font-semibold text-fd-muted-foreground text-sm">세부 내용은 추후 안내합니다</p>
   }
+  // 세션이 여러 개면 세션 사이를 조금 더 띄워요
+  const gap = item.sessions.length > 1 ? 'pt-4' : 'pt-2'
   return item.sessions.map((session) => (
-    <div className="flex flex-col gap-0.5 pt-2" key={session.title}>
+    <div className={`flex flex-col gap-0.5 ${gap}`} key={session.title}>
+      {session.time ? (
+        <span className="font-semibold text-[12px] text-fd-muted-foreground tabular-nums leading-[18px]">
+          {session.time}
+        </span>
+      ) : null}
       <b className="text-balance text-[15px]">{session.title}</b>
       {session.titleEn ? (
         <span className="text-balance font-normal text-[13px] text-fd-muted-foreground leading-5">
@@ -212,6 +219,11 @@ function ProgramDetail({ item }: { item: GuideProgramItem }) {
           ))}
         </ul>
       ) : null}
+      {!session.speakers?.length && session.speakersTbd ? (
+        <p className="mt-2 border-white/15 border-l-2 pl-3 text-[13px] text-fd-muted-foreground leading-5">
+          연사자 추후 공개
+        </p>
+      ) : null}
     </div>
   ))
 }
@@ -237,9 +249,13 @@ function Program({ program }: { program: GuideProgramItem[] }) {
               </div>
               <div className="flex flex-col gap-1">
                 {item.part ? (
-                  <span className="font-bold text-[var(--accent)] text-xs tracking-[0.02em]">{item.part}</span>
-                ) : null}
-                <b className={`text-base ${item.part ? 'text-[var(--accent)]' : ''}`}>{item.title}</b>
+                  // "PART 1:"은 떨어지지 않게 묶고, 긴 제목은 그 뒤에서 꺾여요
+                  <b className="text-balance text-[var(--accent)] text-base">
+                    <span className="whitespace-nowrap">{item.part}:</span> {item.title}
+                  </b>
+                ) : (
+                  <b className="text-base">{item.title}</b>
+                )}
                 <ProgramDetail item={item} />
               </div>
             </div>

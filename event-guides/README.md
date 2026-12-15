@@ -27,7 +27,7 @@
 | `contact.instagram`, `contact.note`, `contact.hashtags[]` | 인스타그램 아이디, 안내, 해시태그(# 없이) | 해시태그 줄 빠짐 |
 | `rules[]` | `title`, `body` | '꼭 지켜주세요' 빠짐 |
 | `program[]` | `time`, `title`, 파트면 `part`와 `sessions[]`, 아니면 `body` | — |
-| `program[].sessions[]` | `title`, `titleEn`(영문 제목, 제목 아래 한 줄), `body`, `items[]`(세부 항목, 점 목록), `speakers[]`(`name`, `award`) | 비면 "세부 내용은 추후 안내합니다" |
+| `program[].sessions[]` | `time`(세션 시간, 제목 위 한 줄), `title`, `titleEn`(영문 제목, 제목 아래 한 줄), `body`, `items[]`(세부 항목, 점 목록), `speakers[]`(`name`, `award`), `speakersTbd`(발표자 미정이면 `true`, "연사자 추후 공개"로 표시. `speakers`가 있으면 무시) | 비면 "세부 내용은 추후 안내합니다" |
 
 - 소요 시간(30분, 45분 …)은 `time`에서 계산합니다
 - `part`가 있는 줄은 PART 표시와 제목이 강조색, 없는 줄(체크인·퇴실·점심 등)은 회색 바탕입니다

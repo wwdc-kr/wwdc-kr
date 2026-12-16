@@ -52,6 +52,17 @@
       "pitch": "참가자가 문제를 명확히 정의하고, 이를 Apple의 어떤 기술로 풀어갈 수 있을지 함께 고민해봐요",
       "notFor": "",
       "status": "open"
+    },
+    {
+      "id": "jung-jiwon",
+      "name": "정지원",
+      "fields": ["Ideation", "Essay"],
+      "award": "WWDC26 수상",
+      "photo": "/mentors/jung-jiwon.webp",
+      "tags": [],
+      "pitch": "사회적 약자들을 돕기 위한 아이디어를 고민하는 분께 도움을 드리고 싶어요",
+      "notFor": "",
+      "status": "open"
     }
   ]
 }

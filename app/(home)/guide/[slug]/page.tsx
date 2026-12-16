@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
+import { SectionHeading } from '@/components/guide/section-heading'
 import {
   durationMinutes,
   type EventGuide,
@@ -92,7 +93,7 @@ function KeyFacts({ guide }: { guide: EventGuide }) {
 function Contact({ contact }: { contact: NonNullable<EventGuide['contact']> }) {
   return (
     <section className="pt-10">
-      <h2 className={H2}>문의</h2>
+      <SectionHeading className={H2} id="contact" level={2} title="문의" />
       <div className={`${CARD} gap-1`}>
         <span className={LABEL}>인스타그램 DM</span>
         <a
@@ -131,7 +132,7 @@ function Directions({ place }: { place: NonNullable<EventGuide['place']> }) {
   const hasTransit = Boolean(place.transit?.length)
   return (
     <section className="pt-10">
-      <h2 className={H2}>오시는 길</h2>
+      <SectionHeading className={H2} id="directions" level={2} title="오시는 길" />
       <div className={`grid grid-cols-1 gap-3 ${hasTransit ? 'md:grid-cols-[1fr_2fr]' : ''}`}>
         <InfoCard label="지도" sub={place.detail} value={place.name}>
           {maps.length ? (
@@ -168,7 +169,7 @@ function Directions({ place }: { place: NonNullable<EventGuide['place']> }) {
 function Rules({ rules }: { rules: NonNullable<EventGuide['rules']> }) {
   return (
     <div className="pt-8">
-      <h3 className={H2}>꼭 지켜주세요</h3>
+      <SectionHeading className={H2} id="rules" level={3} title="꼭 지켜주세요" />
       <div className="grid grid-cols-1 gap-6 rounded-[32px] bg-[#0B0B0F] px-6 py-8 md:grid-cols-3 md:p-10">
         {rules.map((rule) => (
           <div className="flex flex-col gap-1.5" key={rule.title}>
@@ -222,7 +223,7 @@ function PrepList({ prep }: { prep: GuidePrep[] }) {
 function Prep({ parts }: { parts: GuideProgramItem[] }) {
   return (
     <div className="pt-8">
-      <h3 className={H2}>사전 준비</h3>
+      <SectionHeading className={H2} id="prep" level={3} title="사전 준비" />
       <div className="flex flex-col gap-8 rounded-[32px] bg-[#191919] px-6 py-8 md:p-10">
         {parts.map((item) => (
           <div className="flex flex-col gap-2" key={`${item.time}-${item.title}`}>
@@ -294,7 +295,7 @@ function ProgramDetail({ item }: { item: GuideProgramItem }) {
 function Program({ program }: { program: GuideProgramItem[] }) {
   return (
     <div className="pt-8">
-      <h3 className={H2}>프로그램</h3>
+      <SectionHeading className={H2} id="program" level={3} title="프로그램" />
       <div className="overflow-hidden rounded-[18px] bg-[#191919]">
         {program.map((item) => {
           const minutes = durationMinutes(item.time)

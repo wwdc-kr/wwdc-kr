@@ -3,7 +3,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties, ReactNode } from 'react'
-import { durationMinutes, type EventGuide, type GuideProgramItem, getGuide, getGuideSlugs } from '@/lib/event-guides'
+import { SectionHeading } from '@/components/guide/section-heading'
+import {
+  durationMinutes,
+  type EventGuide,
+  type GuidePrep,
+  type GuideProgramItem,
+  getGuide,
+  getGuideSlugs,
+} from '@/lib/event-guides'
 import { formatEventDate } from '@/lib/events'
 
 /** 링크를 아는 사람만 여는 참가자 안내. 메뉴·홈·행사 페이지·검색·사이트맵 어디에도 연결하지 않아요 */
@@ -85,7 +93,7 @@ function KeyFacts({ guide }: { guide: EventGuide }) {
 function Contact({ contact }: { contact: NonNullable<EventGuide['contact']> }) {
   return (
     <section className="pt-10">
-      <h2 className={H2}>문의</h2>
+      <SectionHeading className={H2} id="contact" level={2} title="문의" />
       <div className={`${CARD} gap-1`}>
         <span className={LABEL}>인스타그램 DM</span>
         <a
@@ -124,7 +132,7 @@ function Directions({ place }: { place: NonNullable<EventGuide['place']> }) {
   const hasTransit = Boolean(place.transit?.length)
   return (
     <section className="pt-10">
-      <h2 className={H2}>오시는 길</h2>
+      <SectionHeading className={H2} id="directions" level={2} title="오시는 길" />
       <div className={`grid grid-cols-1 gap-3 ${hasTransit ? 'md:grid-cols-[1fr_2fr]' : ''}`}>
         <InfoCard label="지도" sub={place.detail} value={place.name}>
           {maps.length ? (
@@ -161,12 +169,68 @@ function Directions({ place }: { place: NonNullable<EventGuide['place']> }) {
 function Rules({ rules }: { rules: NonNullable<EventGuide['rules']> }) {
   return (
     <div className="pt-8">
-      <h3 className={H2}>꼭 지켜주세요</h3>
+      <SectionHeading className={H2} id="rules" level={3} title="꼭 지켜주세요" />
       <div className="grid grid-cols-1 gap-6 rounded-[32px] bg-[#0B0B0F] px-6 py-8 md:grid-cols-3 md:p-10">
         {rules.map((rule) => (
           <div className="flex flex-col gap-1.5" key={rule.title}>
             <b className="text-base">{rule.title}</b>
             <p className="text-fd-muted-foreground text-sm leading-[22px]">{rule.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** 사전 준비 한 묶음의 항목 목록 */
+function PrepList({ prep }: { prep: GuidePrep[] }) {
+  return (
+    <ul className="flex flex-col gap-2 text-sm leading-[22px]">
+      {prep.map((entry) => (
+        <li className="flex gap-2" key={entry.text}>
+          {/* 4px 점을 글자 첫 줄 가운데에 둬요 */}
+          <span aria-hidden="true" className="mt-[9px] size-1 flex-none rounded-full bg-current" />
+          <span>
+            {entry.text}
+            {entry.link ? (
+              <>
+                {entry.linkBreak ? <br /> : ' '}
+                <a
+                  className="whitespace-nowrap font-semibold text-[var(--accent)] hover:underline"
+                  href={entry.link.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {entry.link.label} ↗
+                </a>
+              </>
+            ) : null}
+            {entry.steps?.length ? (
+              <ol className="mt-1 flex list-decimal flex-col gap-0.5 pl-4 text-fd-muted-foreground marker:tabular-nums">
+                {entry.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** 파트별 사전 준비. 꼭 지켜주세요와 프로그램 사이에 두고, 파트를 위에서 아래로 쌓아요 */
+function Prep({ parts }: { parts: GuideProgramItem[] }) {
+  return (
+    <div className="pt-8">
+      <SectionHeading className={H2} id="prep" level={3} title="사전 준비" />
+      <div className="flex flex-col gap-8 rounded-[32px] bg-[#191919] px-6 py-8 md:p-10">
+        {parts.map((item) => (
+          <div className="flex flex-col gap-2" key={`${item.time}-${item.title}`}>
+            <b className="text-balance text-[var(--accent)] text-base">
+              <span className="whitespace-nowrap">{item.part}:</span> {item.title}
+            </b>
+            <PrepList prep={item.prep ?? []} />
           </div>
         ))}
       </div>
@@ -231,7 +295,7 @@ function ProgramDetail({ item }: { item: GuideProgramItem }) {
 function Program({ program }: { program: GuideProgramItem[] }) {
   return (
     <div className="pt-8">
-      <h3 className={H2}>프로그램</h3>
+      <SectionHeading className={H2} id="program" level={3} title="프로그램" />
       <div className="overflow-hidden rounded-[18px] bg-[#191919]">
         {program.map((item) => {
           const minutes = durationMinutes(item.time)
@@ -278,6 +342,7 @@ export default async function EventGuidePage({ params }: Props) {
   } as CSSProperties
   const hasRules = Boolean(guide.rules?.length)
   const hasProgram = Boolean(guide.program?.length)
+  const prepParts = (guide.program ?? []).filter((item) => item.part && item.prep?.length)
 
   return (
     <main className="mx-auto w-full max-w-[1080px] break-keep px-5 pt-4 text-[#EBEBEB] md:px-10" style={accentStyle}>
@@ -313,6 +378,7 @@ export default async function EventGuidePage({ params }: Props) {
             by Swift Student Challenge winners
           </h2>
           {guide.rules?.length ? <Rules rules={guide.rules} /> : null}
+          {prepParts.length ? <Prep parts={prepParts} /> : null}
           {guide.program?.length ? <Program program={guide.program} /> : null}
         </section>
       ) : null}

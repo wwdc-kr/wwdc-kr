@@ -26,9 +26,10 @@
 | `codeOfConduct` | 행동강령 링크 | 행동강령 카드 빠짐 |
 | `contact.instagram`, `contact.note`, `contact.hashtags[]` | 인스타그램 아이디, 안내, 해시태그(# 없이) | 해시태그 줄 빠짐 |
 | `rules[]` | `title`, `body` | '꼭 지켜주세요' 빠짐 |
-| `program[]` | `time`, `title`, 파트면 `part`와 `sessions[]`, 아니면 `body` | — |
+| `program[]` | `time`, `title`, 파트면 `part`와 `sessions[]`, 아니면 `body`. 파트에 `prep[]`(사전 준비. `text`, 선택 `link`(`label`, `href`), 선택 `linkBreak`(`true`면 링크를 다음 줄에), 선택 `steps[]`(설치 방법 같은 순서, 번호 목록))를 넣으면 꼭 지켜주세요와 프로그램 사이 "사전 준비" 섹션에 파트별로 표시 | — |
 | `program[].sessions[]` | `time`(세션 시간, 제목 위 한 줄), `title`, `titleEn`(영문 제목, 제목 아래 한 줄), `body`, `items[]`(세부 항목, 점 목록), `speakers[]`(`name`, `award`), `speakersTbd`(발표자 미정이면 `true`, "연사자 추후 공개"로 표시. `speakers`가 있으면 무시) | 비면 "세부 내용은 추후 안내합니다" |
 
+- 섹션마다 주소가 있습니다: `#contact`(문의), `#directions`(오시는 길), `#rules`(꼭 지켜주세요), `#prep`(사전 준비), `#program`(프로그램). 제목 옆 링크 버튼을 누르면 그 섹션 링크가 복사됩니다
 - 소요 시간(30분, 45분 …)은 `time`에서 계산합니다
 - `part`가 있는 줄은 PART 표시와 제목이 강조색, 없는 줄(체크인·퇴실·점심 등)은 회색 바탕입니다
 - 핵심 정보 카드는 4개면 4열, 3개면 3열입니다. 모바일에서는 한 줄에 하나씩

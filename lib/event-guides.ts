@@ -21,6 +21,16 @@ export interface GuideSpeaker {
   award?: string | null
 }
 
+/** 행사 전에 준비할 것 한 줄. link 가 있으면 줄 끝에 설치 링크로 보여요 */
+export interface GuidePrep {
+  text: string
+  link?: { label: string; href: string } | null
+  /** true 면 link 를 다음 줄에 보여요 */
+  linkBreak?: boolean
+  /** 설치 방법 같은 순서. 항목 아래 번호 목록으로 보여요 */
+  steps?: string[]
+}
+
 export interface GuideSession {
   /** 세션 시간. 제목 바로 위 한 줄로 보여요 */
   time?: string | null
@@ -41,6 +51,8 @@ export interface GuideProgramItem {
   part?: string | null
   body?: string | null
   sessions?: GuideSession[]
+  /** 파트 사전 준비. 꼭 지켜주세요와 프로그램 사이 "사전 준비" 섹션에 파트별로 모여 보여요 */
+  prep?: GuidePrep[]
 }
 
 interface GuideFile {

@@ -98,6 +98,16 @@
             }
           ]
         }
+      ],
+      "prep": [
+        {
+          "text": "이미지 생성이 가능한 AI 앱 (예: Apple Image Playground, ChatGPT, Gemini)",
+          "link": {
+            "label": "Image Playground 설치",
+            "href": "https://apps.apple.com/kr/app/image-playground/id6479176117"
+          },
+          "linkBreak": true
+        }
       ]
     },
     {
@@ -131,6 +141,30 @@
           "title": "Tech Station",
           "body": "앱 기능들에 필요한 Apple 기술을 탐구해 보세요",
           "speakersTbd": true
+        }
+      ],
+      "prep": [
+        {
+          "text": "Xcode 27 이상",
+          "link": {
+            "label": "App Store에서 설치",
+            "href": "https://apps.apple.com/kr/app/xcode/id497799835"
+          }
+        },
+        {
+          "text": "Device Hub (Xcode 27에 포함)",
+          "link": {
+            "label": "Apple 안내",
+            "href": "https://developer.apple.com/documentation/xcode/device-hub"
+          },
+          "steps": [
+            "Xcode 27 설치 후 실행",
+            "Xcode > Settings > Components에서 iOS 27 플랫폼 받기 (Get)",
+            "Xcode > Open Developer Tool > Device Hub로 열리는지 확인"
+          ]
+        },
+        {
+          "text": "Claude Agent, Codex, Antigravity 중 하나 이상의 계정 (무료·유료 플랜 무관)"
         }
       ]
     },

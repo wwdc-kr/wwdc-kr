@@ -63,6 +63,17 @@
       "pitch": "사회적 약자들을 돕기 위한 아이디어를 고민하는 분께 도움을 드리고 싶어요",
       "notFor": "",
       "status": "open"
+    },
+    {
+      "id": "jo-yun",
+      "name": "조윤",
+      "fields": ["Tech", "Ideation"],
+      "award": "WWDC25 수상",
+      "photo": "/mentors/jo-yun.webp",
+      "tags": ["SwiftUI", "CoreMotion", "AVFoundation"],
+      "pitch": "아이디어를 찾고 구체화해나가는 과정을 돕고 싶어요",
+      "notFor": "",
+      "status": "open"
     }
   ]
 }

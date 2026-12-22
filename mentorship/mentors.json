@@ -74,6 +74,17 @@
       "pitch": "아이디어를 찾고 구체화해나가는 과정을 돕고 싶어요",
       "notFor": "",
       "status": "open"
+    },
+    {
+      "id": "jason-lee",
+      "name": "Jason Lee",
+      "fields": ["Tech", "Design", "Ideation", "Essay"],
+      "award": "WWDC26 수상",
+      "photo": "/mentors/jason-lee.webp",
+      "tags": ["AIML"],
+      "pitch": "AIML/UI/UX/Accessibility 에 대해 더 많은 도움을 드릴 수 있어요",
+      "notFor": "",
+      "status": "open"
     }
   ]
 }

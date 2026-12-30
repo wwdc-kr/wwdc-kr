@@ -65,10 +65,10 @@
         {
           "title": "Asia Student App Challenge와 Swift Student Challenge",
           "items": [
-            "행사 안내",
+            "이벤트 안내",
             "Community for Swift Students 소개",
             "Swift Student Challenge 소개",
-            "Asia Student App Challenge 소개"
+            "Asia Student App Challenge 소개: 멘토링, 앱제출, 장원(카테고리별 우수자), 셀레브레이션 안내"
           ],
           "speakers": [
             {
@@ -139,8 +139,13 @@
         {
           "time": "15:30 – 16:00",
           "title": "Tech Station",
-          "body": "앱 기능들에 필요한 Apple 기술을 탐구해 보세요",
-          "speakersTbd": true
+          "body": "앱 기능들에 필요한 Apple 기술을 만나 보세요: CreateML, PencilKit, Accessibility, ARKit",
+          "speakers": [
+            { "name": "이지훈", "award": "WWDC26 우수 수상" },
+            { "name": "이승준", "award": "WWDC26 수상" },
+            { "name": "이민재", "award": "WWDC25 수상" },
+            { "name": "문다연", "award": "WWDC23, WWDC24 수상" }
+          ]
         }
       ],
       "prep": [
@@ -173,9 +178,6 @@
       "part": "PART 4",
       "title": "Mixer",
       "sessions": [
-        {
-          "title": "멘토링 안내"
-        },
         {
           "title": "클로징 및 단체 사진 촬영 & 네트워킹"
         }
